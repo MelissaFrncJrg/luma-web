@@ -1,12 +1,12 @@
-import { isConnected } from "../bluetooth";
+import { isConnected } from "../bluetooth/bluetooth";
 import offlineIcon from "../assets/icons/status-offline.svg";
 import onlineIcon from "../assets/icons/status-online.svg";
-import { showHelp } from "../dialog";
-import { byId } from "../dom";
-import { defaultDraft } from "../draft";
-import { closeConnection, openConnection, searchPanel } from "../panel";
-import { createPreview } from "../preview";
-import { onChange, setState, state } from "../state";
+import { showHelp } from "../components/dialog";
+import { byId } from "../utils/dom";
+import { defaultDraft } from "../state/draft";
+import { closeConnection, openConnection, searchPanel } from "../bluetooth/panel";
+import { createPreview } from "../display/preview";
+import { onChange, setState, state } from "../state/state";
 
 export function setupConnection() {
   const preview = createPreview(document.querySelector<HTMLElement>("#connection [data-preview]")!);

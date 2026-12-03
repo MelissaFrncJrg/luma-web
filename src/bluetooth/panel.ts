@@ -1,9 +1,9 @@
 import * as bluetooth from "./bluetooth";
-import { showDialog, showMessage } from "./dialog";
-import type { Draft } from "./draft";
+import { showDialog, showMessage } from "../components/dialog";
+import type { Draft } from "../state/draft";
 import { clockPacket, contentPackets } from "./packets";
-import type { Picture } from "./preview";
-import { setState, state } from "./state";
+import type { Picture } from "../display/preview";
+import { setState, state } from "../state/state";
 
 interface Content {
   draft: Draft;

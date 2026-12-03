@@ -37,15 +37,14 @@ TypeScript, Vite et SCSS.
 | `index.html` | Tous les écrans |
 | `src/main.ts` | Point de départ du code |
 | `src/screens/` | Comportement de chaque écran |
-| `src/state.ts` | Données et sauvegarde |
-| `src/bluetooth.ts` | Connexion Bluetooth |
-| `src/packets.ts` | Commandes envoyées au panneau |
-| `src/panel.ts` | Actions sur le panneau |
-| `src/pixelRenderer.ts` | Règles du message et LED à allumer |
-| `src/preview.ts` | Aperçu animé |
-| `src/drawing.ts` | Règles du dessin |
+| `src/components/` | Éléments partagés : couleurs, fenêtres, navigation |
+| `src/display/` | Police, rendu des LED et aperçu |
+| `src/bluetooth/` | Connexion, commandes et actions du panneau |
+| `src/state/` | Données, réglages et sauvegarde |
+| `src/utils/` | Petites fonctions communes |
 | `src/styles/` | Styles SCSS |
 | `src/assets/` | Police et icônes |
+| `tests/` | Tests |
 | `CLAUDE.md` | Design, règles et protocole Bluetooth |
 
 ## Navigateurs prévus

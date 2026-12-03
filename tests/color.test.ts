@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { fromChannels, toChannels } from "./color";
+import { fromChannels, toChannels } from "../src/state/color";
 
 test("chaque canal garde ses 256 valeurs", () => {
   for (let value = 0; value <= 255; value++) {

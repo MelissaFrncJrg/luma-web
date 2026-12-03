@@ -156,6 +156,9 @@ Pas de Flutter : Flutter web dessine sa propre interface et n'utilise pas de SCS
 - Pas d'over-engineering : pas d'abstraction, d'option ou de dépendance sans besoin actuel.
 - Lisible et compréhensible par un dev : noms clairs, petites fonctions, un rôle par fichier.
 - Un commentaire explique pourquoi, seulement si le code ne suffit pas.
+- Ranger chaque fichier dans le dossier de son rôle (voir README). Seul `main.ts` reste à la racine de `src` ; les tests vont dans `tests`.
+- Noms de fichiers en anglais : camelCase pour le code, kebab-case pour les icônes.
+- Une fonction fait une seule chose. Séparer un rangement et une nouvelle fonction dans deux commits.
 
 ## Règles de travail
 

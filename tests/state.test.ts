@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { defaultDraft } from "./draft";
-import { emptyDrawing } from "./drawing";
-import { isValid, migrateColors, type SavedData } from "./state";
+import { defaultDraft } from "../src/state/draft";
+import { emptyDrawing } from "../src/state/drawing";
+import { isValid, migrateColors, type SavedData } from "../src/state/state";
 
 const data = (): SavedData => ({
   draft: defaultDraft,

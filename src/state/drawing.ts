@@ -1,4 +1,4 @@
-import { COLUMNS, ROWS } from "./pixelRenderer";
+import { COLUMNS, ROWS } from "../display/pixelRenderer";
 
 export const SQUARE_SIZE = 8;
 const STEPS_PER_SQUARE = 32;

@@ -1,9 +1,9 @@
-import clin from "./assets/icons/clin-doeil.svg";
-import coeur from "./assets/icons/coeur.svg";
-import fleche from "./assets/icons/fleche.svg";
-import pause from "./assets/icons/pause-led.svg";
-import soleil from "./assets/icons/soleil.svg";
-import sourire from "./assets/icons/sourire.svg";
+import clin from "../assets/icons/led-wink.svg";
+import coeur from "../assets/icons/led-heart.svg";
+import fleche from "../assets/icons/led-arrow.svg";
+import pause from "../assets/icons/led-pause.svg";
+import soleil from "../assets/icons/led-sun.svg";
+import sourire from "../assets/icons/led-smile.svg";
 
 export const PICTOGRAMS = {
   Sourire: {

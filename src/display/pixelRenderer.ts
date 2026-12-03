@@ -1,4 +1,4 @@
-import type { Draft, ScrollMode } from "./draft";
+import type { Draft, ScrollMode } from "../state/draft";
 import { glyphs } from "./pixelFont";
 
 export const COLUMNS = 32;

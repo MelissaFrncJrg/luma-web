@@ -1,5 +1,5 @@
-import { byId } from "./dom";
-import { onChange, setState, state, type Screen } from "./state";
+import { byId } from "../utils/dom";
+import { onChange, setState, state, type Screen } from "../state/state";
 
 const SCREENS_WITH_TABS: Screen[] = ["message", "icons", "drawing", "settings"];
 const SCREENS: Screen[] = ["connection", "connecting", "lost", ...SCREENS_WITH_TABS];

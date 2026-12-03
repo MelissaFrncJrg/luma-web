@@ -2,7 +2,7 @@ import { isColor } from "./color";
 import { COLORS, SCROLL_MODES, SPEEDS, defaultDraft, type Draft } from "./draft";
 import { emptyDrawing, type Drawing } from "./drawing";
 import { PICTOGRAMS } from "./pictograms";
-import { COLUMNS, ROWS, validationError } from "./pixelRenderer";
+import { COLUMNS, ROWS, validationError } from "../display/pixelRenderer";
 
 export type Screen = "connection" | "connecting" | "lost" | "message" | "icons" | "drawing" | "settings";
 
