@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1411" />
+    <meta name="description" content="Luma : commande ton panneau LED en Bluetooth depuis ton navigateur." />
+    <link rel="icon" type="image/png" href="/src/assets/favicon.png" />
+    <title>Luma</title>
+    <link rel="stylesheet" href="/src/styles/main.scss" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">luma<img src="/src/assets/icons/logo-dot.svg" alt="" /></div>
+      <div class="connection">
+        <img src="/src/assets/icons/status-offline.svg" alt="" />
+        Hors ligne
+        <img src="/src/assets/icons/bluetooth.svg" alt="" />
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page__title">
+        <h1>Connecte ton panneau</h1>
+        <p class="muted">Allume-le et active le Bluetooth.</p>
+      </div>
+      <p class="caption muted">Sans compte · Bluetooth</p>
+      <button class="button button--primary" type="button">Connecter</button>
+      <button class="button button--quiet page__bottom" type="button">Mon panneau n’apparaît pas</button>
+    </main>
+  </body>
+</html>

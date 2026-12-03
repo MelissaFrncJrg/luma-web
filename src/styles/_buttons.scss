@@ -1,0 +1,43 @@
+@use "variables" as *;
+
+.button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: none;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity $transition;
+
+  &:active {
+    opacity: 0.75;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.button--primary {
+  background: $accent;
+  color: $ink;
+}
+
+.button--secondary {
+  border-color: $line;
+  background: $raised;
+  color: $text;
+}
+
+.button--quiet {
+  color: $muted;
+  font-weight: 700;
+}
+
+.button--danger {
+  border-color: $error;
+  color: $error;
+}
