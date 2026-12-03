@@ -23,7 +23,7 @@ Pour lancer les tests : `npm test`.
 - [x] Aperçu des LED
 - [x] Écrans Message, Icônes, Dessin et Panneau
 - [x] Connexion Bluetooth et choix de couleur RGB
-- [x] Activités (à vérifier sur le vrai panneau)
+- [x] Activités
 - [ ] Publication
 
 ## Technos
