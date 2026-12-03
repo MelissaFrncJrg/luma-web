@@ -65,6 +65,12 @@ export function closeConnection() {
   setState({ screen: "connection" });
 }
 
+// Reste connecté si l'effacement échoue. Ne change pas le réglage « Panneau allumé ».
+export async function clearAndDisconnect() {
+  const draft = { ...state.draft, isOn: false };
+  if (await sendContent({ draft, picture: null }, "Effacement Bluetooth impossible.")) closeConnection();
+}
+
 export function setupPanel() {
   bluetooth.onConnectionLost(() => setState({ screen: "lost" }));
 }

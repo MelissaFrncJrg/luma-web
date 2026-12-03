@@ -2,7 +2,7 @@ import { createSegments } from "../components/controls";
 import { showDialog } from "../components/dialog";
 import { byId } from "../utils/dom";
 import { SPEEDS } from "../state/draft";
-import { applySettings, closeConnection } from "../bluetooth/panel";
+import { applySettings, clearAndDisconnect, closeConnection } from "../bluetooth/panel";
 import { onChange, setDraft, state } from "../state/state";
 
 export function setupSettings() {
@@ -16,7 +16,8 @@ export function setupSettings() {
   power.addEventListener("change", () => setDraft({ isOn: power.checked }));
   const applyButton = byId<HTMLButtonElement>("apply");
   applyButton.addEventListener("click", applySettings);
-  byId("disconnect").addEventListener("click", confirmDisconnect);
+  const disconnectButton = byId<HTMLButtonElement>("disconnect");
+  disconnectButton.addEventListener("click", confirmDisconnect);
 
   onChange(() => {
     if (state.screen !== "settings") return;
@@ -28,15 +29,17 @@ export function setupSettings() {
     showSpeed(SPEEDS.indexOf(draft.speed));
     power.checked = draft.isOn;
     applyButton.disabled = state.sending;
+    disconnectButton.disabled = state.sending;
   });
 }
 
 function confirmDisconnect() {
   showDialog({
     title: "Déconnecter le panneau ?",
-    text: "Ton contenu reste sur le panneau. Tes réglages sont gardés.",
-    confirmLabel: "Déconnecter",
+    text: "Sans effacement, ton contenu reste sur le panneau. Tes réglages sont gardés.",
+    confirmLabel: "Effacer et déconnecter",
     cancelLabel: "Annuler",
-    onConfirm: closeConnection,
+    onConfirm: clearAndDisconnect,
+    alternative: { label: "Déconnecter sans effacer", onClick: closeConnection },
   });
 }
