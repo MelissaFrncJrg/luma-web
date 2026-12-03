@@ -2,7 +2,7 @@
 
 Site pour commander un panneau LED Luma (32 × 8) en Bluetooth, depuis le navigateur.
 
-Adresse prévue : https://melissafrncjrg.github.io/luma-web/ (mise à jour à chaque fusion dans `main`).
+Site : https://melissafrncjrg.github.io/luma-web/ (mise à jour à chaque fusion dans `main`).
 
 ## Lancer le site
 
@@ -26,7 +26,7 @@ Pour lancer les tests : `npm test`.
 - [x] Écrans Message, Icônes, Dessin et Panneau
 - [x] Connexion Bluetooth et choix de couleur RGB
 - [x] Activités
-- [ ] Publication
+- [x] Publication
 
 ## Technos
 
@@ -52,7 +52,7 @@ TypeScript, Vite et SCSS.
 
 ## Navigateurs prévus
 
-Chrome sur Android, Chrome ou Edge sur ordinateur. Safari sur iPhone ne permet pas le Bluetooth web.
+Chrome sur Android, Chrome ou Edge sur ordinateur. Sur iPhone et iPad, le Bluetooth web ne marche pas, même avec Chrome : utiliser l'app Luma iOS.
 
 ## Liens
 
