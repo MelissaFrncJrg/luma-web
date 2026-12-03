@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 24px 14px;
+  padding: 4px 24px 14px;
 
   @media (min-width: $tablet) {
     padding: 24px 32px;
@@ -24,13 +24,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border: 1px solid $line;
-  border-radius: 20px;
+  border-radius: 22px;
   background: $surface;
   color: $muted;
   font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  display: flex;
 }
 
 .page {
@@ -41,11 +47,22 @@
   width: 100%;
   max-width: $page-width;
   margin: 0 auto;
-  padding: 4px 24px 24px;
+  padding: 4px 24px 0;
 
-  @media (min-width: $tablet) {
-    padding-top: 32px;
+  @media (min-width: $desktop) {
+    &:not(.page--single) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 24px 64px;
+      max-width: 1080px;
+      padding: 16px 32px 32px;
+    }
   }
+}
+
+.page--single {
+  padding-bottom: 24px;
 }
 
 .page__title {
@@ -55,4 +72,121 @@
 
 .page__bottom {
   margin-top: auto;
+}
+
+.page__intro,
+.page__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.page__controls {
+  @media (min-width: $desktop) {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    gap: 28px;
+  }
+}
+
+.page__actions {
+  position: sticky;
+  bottom: $tabs-height;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding: 8px 0;
+  background: $bg;
+
+  @media (min-width: $tablet) {
+    bottom: 0;
+  }
+
+  @media (min-width: $desktop) {
+    position: static;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+.group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: $page-width;
+  height: $tabs-height;
+  margin: 0 auto;
+  padding: 8px 20px 16px;
+  background: $bg;
+
+  // Sur grand écran, la navigation monte dans l'en-tête.
+  @media (min-width: $tablet) {
+    position: absolute;
+    top: 20px;
+    bottom: auto;
+    left: 50%;
+    width: 360px;
+    height: auto;
+    padding: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.tab {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: $muted;
+  font-size: 0.625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background $transition;
+
+  &::before {
+    content: "";
+    width: 21px;
+    height: 21px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  &[aria-current] {
+    background: $raised;
+    color: $accent;
+  }
+}
+
+.tab--message {
+  --icon: url("/src/assets/icons/tab-message.svg");
+}
+
+.tab--icons {
+  --icon: url("/src/assets/icons/tab-icons.svg");
+}
+
+.tab--settings {
+  --icon: url("/src/assets/icons/tab-settings.svg");
 }

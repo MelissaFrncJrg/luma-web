@@ -1,3 +1,5 @@
+import type { Pictogram } from "./pictograms";
+
 export const COLORS = {
   Citron: "#d9ff85",
   Blanc: "#f0f5ed",
@@ -7,12 +9,17 @@ export const COLORS = {
   Lavande: "#baacff",
 };
 
-export type ScrollMode = "Auto" | "Fixe" | "Toujours" | "Apparition";
-export type Speed = "Lente" | "Normale" | "Rapide";
+export const SCROLL_MODES = ["Auto", "Fixe", "Toujours", "Apparition"] as const;
+export const SPEEDS = ["Lente", "Normale", "Rapide"] as const;
+
+export type Color = keyof typeof COLORS;
+export type ScrollMode = (typeof SCROLL_MODES)[number];
+export type Speed = (typeof SPEEDS)[number];
 
 export interface Draft {
   message: string;
-  color: keyof typeof COLORS;
+  color: Color;
+  pictogram: Pictogram;
   brightness: number;
   scrollMode: ScrollMode;
   speed: Speed;
@@ -22,6 +29,7 @@ export interface Draft {
 export const defaultDraft: Draft = {
   message: "MERCI",
   color: "Citron",
+  pictogram: "Sourire",
   brightness: 40,
   scrollMode: "Auto",
   speed: "Normale",

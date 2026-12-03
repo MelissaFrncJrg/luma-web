@@ -1,0 +1,19 @@
+@use "variables" as *;
+
+.dialog {
+  width: min(390px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid $line;
+  border-radius: 28px;
+  background: $surface;
+  color: $text;
+
+  &[open] {
+    display: grid;
+    gap: 16px;
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 60%);
+  }
+}

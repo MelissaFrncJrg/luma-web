@@ -1,4 +1,22 @@
-import { defaultDraft } from "./draft";
-import { createPreview } from "./preview";
+import { setupControls } from "./controls";
+import { showMessage } from "./dialog";
+import { setupNavigation } from "./navigation";
+import { setupConnection } from "./screens/connection";
+import { setupDrawing } from "./screens/drawing";
+import { setupIcons } from "./screens/icons";
+import { setupMessage } from "./screens/message";
+import { setupSettings } from "./screens/settings";
+import { restore, setState } from "./state";
 
-createPreview(document.querySelector<HTMLElement>("#preview")!, defaultDraft);
+const restored = restore();
+
+setupNavigation(); // en premier : affiche l'écran avant que son aperçu démarre
+setupControls();
+setupConnection();
+setupMessage();
+setupIcons();
+setupDrawing();
+setupSettings();
+
+setState({}); // premier affichage
+if (!restored) showMessage("Luma", "Les données enregistrées n’ont pas pu être restaurées.");

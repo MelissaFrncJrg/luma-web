@@ -1,0 +1,101 @@
+@use "variables" as *;
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 102px;
+  padding: 12px;
+  border: 1px solid $line;
+  border-radius: 20px;
+  background: $surface;
+  color: $muted;
+  font-size: 0.6875rem;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    border-color: $accent;
+    background: $raised;
+    color: $text;
+  }
+
+  canvas {
+    width: 96px;
+  }
+}
+
+.drawing-favorite {
+  position: relative;
+  flex: none;
+
+  .tile {
+    min-height: 88px;
+    padding-top: 36px;
+  }
+}
+
+.drawing-favorite__remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: $muted;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.drawing-card {
+  padding: 12px;
+  border: 1px solid $line;
+  border-radius: 16px;
+  background: $surface;
+}
+
+.drawing-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  max-width: 460px;
+  margin: 0 auto;
+  touch-action: none; // glisser dessine au lieu de faire défiler la page
+
+  button {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid $line;
+    border-radius: 4px;
+    background: $raised;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      background: var(--color);
+    }
+  }
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid $line;
+  border-radius: 20px;
+  background: $surface;
+}
+
+.device__name {
+  font-size: 1rem;
+  font-weight: 700;
+}
