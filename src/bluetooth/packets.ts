@@ -1,6 +1,6 @@
-import { toChannels } from "./color";
-import { SCROLL_INTERVAL, type Draft, type Speed } from "./draft";
-import { glyphs } from "./pixelFont";
+import { toChannels } from "../state/color";
+import { SCROLL_INTERVAL, type Draft, type Speed } from "../state/draft";
+import { glyphs } from "../display/pixelFont";
 import {
   COLUMNS,
   appearancePages,
@@ -10,7 +10,7 @@ import {
   shouldScroll,
   validationError,
   type Grid,
-} from "./pixelRenderer";
+} from "../display/pixelRenderer";
 
 // Commandes du programme Arduino (voir le tableau Bluetooth de CLAUDE.md).
 const SETTINGS = 0x0a;

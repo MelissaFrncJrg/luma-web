@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { defaultDraft } from "./draft";
-import { glyphs } from "./pixelFont";
-import { PICTOGRAMS } from "./pictograms";
+import { defaultDraft } from "../src/state/draft";
+import { glyphs } from "../src/display/pixelFont";
+import { PICTOGRAMS } from "../src/state/pictograms";
 import {
   appearancePages,
   drawingGrid,
@@ -10,7 +10,7 @@ import {
   pictogramGrid,
   shouldScroll,
   validationError,
-} from "./pixelRenderer";
+} from "../src/display/pixelRenderer";
 
 const isLit = (grid: boolean[][]) => grid.flat().includes(true);
 

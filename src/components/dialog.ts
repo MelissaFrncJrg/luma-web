@@ -1,8 +1,8 @@
-import checkIcon from "./assets/icons/check.svg";
-import trashIcon from "./assets/icons/trash.svg";
-import { byId } from "./dom";
-import type { Draft } from "./draft";
-import { createPreview, type Picture } from "./preview";
+import checkIcon from "../assets/icons/check.svg";
+import trashIcon from "../assets/icons/trash.svg";
+import { byId } from "../utils/dom";
+import type { Draft } from "../state/draft";
+import { createPreview, type Picture } from "../display/preview";
 
 interface DialogOptions {
   title: string;

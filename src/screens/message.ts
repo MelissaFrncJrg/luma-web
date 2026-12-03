@@ -1,10 +1,10 @@
 import starFilledIcon from "../assets/icons/star-filled.svg";
 import starIcon from "../assets/icons/star.svg";
-import { byId } from "../dom";
-import { MAX_MESSAGE_LENGTH, PAGE_LENGTH, appearancePages, normalize, validationError } from "../pixelRenderer";
-import { confirmClear, display } from "../panel";
-import { createPreview } from "../preview";
-import { MAX_FAVORITES, onChange, setDraft, setState, state } from "../state";
+import { byId } from "../utils/dom";
+import { MAX_MESSAGE_LENGTH, PAGE_LENGTH, appearancePages, normalize, validationError } from "../display/pixelRenderer";
+import { confirmClear, display } from "../bluetooth/panel";
+import { createPreview } from "../display/preview";
+import { MAX_FAVORITES, onChange, setDraft, setState, state } from "../state/state";
 
 export function setupMessage() {
   const preview = createPreview(document.querySelector<HTMLElement>("#message [data-preview]")!);

@@ -1,6 +1,6 @@
-import pauseIcon from "./assets/icons/pause.svg";
-import playIcon from "./assets/icons/play.svg";
-import { SCROLL_INTERVAL, defaultDraft, type Draft, type Speed } from "./draft";
+import pauseIcon from "../assets/icons/pause.svg";
+import playIcon from "../assets/icons/play.svg";
+import { SCROLL_INTERVAL, defaultDraft, type Draft, type Speed } from "../state/draft";
 import { drawLeds } from "./ledCanvas";
 import { COLUMNS, ROWS, emptyGrid, messageGrid, shouldScroll, type Grid } from "./pixelRenderer";
 

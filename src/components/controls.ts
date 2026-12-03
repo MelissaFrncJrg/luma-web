@@ -1,6 +1,6 @@
 import { setupColorPicker } from "./colorPicker";
-import { SCROLL_MODES, type ScrollMode } from "./draft";
-import { onChange, setDraft, state } from "./state";
+import { SCROLL_MODES, type ScrollMode } from "../state/draft";
+import { onChange, setDraft, state } from "../state/state";
 
 // Réglages présents sur plusieurs écrans : couleur et mode d'affichage.
 export function setupControls() {

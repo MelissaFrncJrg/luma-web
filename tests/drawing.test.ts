@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { emptyDrawing, paint, type Stroke } from "./drawing";
+import { emptyDrawing, paint, type Stroke } from "../src/state/drawing";
 
 const newStroke = (): Stroke => ({ mode: null, previous: null });
 const litIndexes = (pixels: boolean[]) => pixels.flatMap((lit, index) => (lit ? [index] : []));

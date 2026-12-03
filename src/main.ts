@@ -1,13 +1,13 @@
-import { setupControls } from "./controls";
-import { showMessage } from "./dialog";
-import { setupNavigation } from "./navigation";
-import { setupPanel } from "./panel";
+import { setupControls } from "./components/controls";
+import { showMessage } from "./components/dialog";
+import { setupNavigation } from "./components/navigation";
+import { setupPanel } from "./bluetooth/panel";
 import { setupConnection } from "./screens/connection";
 import { setupDrawing } from "./screens/drawing";
 import { setupIcons } from "./screens/icons";
 import { setupMessage } from "./screens/message";
 import { setupSettings } from "./screens/settings";
-import { restore, setState } from "./state";
+import { restore, setState } from "./state/state";
 
 const restored = restore();
 

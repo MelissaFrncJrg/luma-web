@@ -1,6 +1,6 @@
-import { MAX_CHANNEL, fromChannels, toChannels } from "./color";
-import { COLORS } from "./draft";
-import { onChange, setDraft, state } from "./state";
+import { MAX_CHANNEL, fromChannels, toChannels } from "../state/color";
+import { COLORS } from "../state/draft";
+import { onChange, setDraft, state } from "../state/state";
 
 const CHANNELS = ["Rouge", "Vert", "Bleu"];
 const TRACK_COLORS = ["#ff4d4d", "#4dff6a", "#4d8dff"];

@@ -1,11 +1,11 @@
-import { byId } from "../dom";
-import { sameDrawing, type Drawing } from "../drawing";
-import { drawLeds } from "../ledCanvas";
-import { PICTOGRAMS, type Pictogram } from "../pictograms";
-import { COLUMNS, drawingGrid, pictogramGrid } from "../pixelRenderer";
-import { confirmClear, display } from "../panel";
-import { createPreview, type Picture } from "../preview";
-import { onChange, setDraft, setState, state } from "../state";
+import { byId } from "../utils/dom";
+import { sameDrawing, type Drawing } from "../state/drawing";
+import { drawLeds } from "../display/ledCanvas";
+import { PICTOGRAMS, type Pictogram } from "../state/pictograms";
+import { COLUMNS, drawingGrid, pictogramGrid } from "../display/pixelRenderer";
+import { confirmClear, display } from "../bluetooth/panel";
+import { createPreview, type Picture } from "../display/preview";
+import { onChange, setDraft, setState, state } from "../state/state";
 
 export function setupIcons() {
   const preview = createPreview(document.querySelector<HTMLElement>("#icons [data-preview]")!);

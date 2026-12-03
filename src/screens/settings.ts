@@ -1,9 +1,9 @@
-import { createSegments } from "../controls";
-import { showDialog } from "../dialog";
-import { byId } from "../dom";
-import { SPEEDS } from "../draft";
-import { applySettings, closeConnection } from "../panel";
-import { onChange, setDraft, state } from "../state";
+import { createSegments } from "../components/controls";
+import { showDialog } from "../components/dialog";
+import { byId } from "../utils/dom";
+import { SPEEDS } from "../state/draft";
+import { applySettings, closeConnection } from "../bluetooth/panel";
+import { onChange, setDraft, state } from "../state/state";
 
 export function setupSettings() {
   const brightness = byId<HTMLInputElement>("brightness");

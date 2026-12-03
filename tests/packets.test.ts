@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { defaultDraft, type Draft } from "./draft";
-import { clockPacket, contentPackets, framePackets, settingsPacket } from "./packets";
-import { emptyGrid, messageGrid } from "./pixelRenderer";
+import { defaultDraft, type Draft } from "../src/state/draft";
+import { clockPacket, contentPackets, framePackets, settingsPacket } from "../src/bluetooth/packets";
+import { emptyGrid, messageGrid } from "../src/display/pixelRenderer";
 
 const draft = (changes: Partial<Draft>): Draft => ({ ...defaultDraft, ...changes });
 
