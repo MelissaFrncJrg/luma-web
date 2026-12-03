@@ -83,6 +83,16 @@ export function drawingGrid(pixels: boolean[]): Grid {
   return emptyGrid().map((_, y) => pixels.slice(y * COLUMNS, (y + 1) * COLUMNS));
 }
 
+// Barres verticales : un niveau de 0 à 8 par colonne.
+export function levelsGrid(levels: number[]): Grid {
+  return emptyGrid().map((row, y) => row.map((_, x) => levels[x] >= ROWS - y));
+}
+
+// Nombre de colonnes parcourues par un message qui défile une fois.
+export function scrollLength(message: string): number {
+  return COLUMNS + textWidth(message) + SCROLL_GAP;
+}
+
 export function emptyGrid(): Grid {
   return Array.from({ length: ROWS }, () => Array<boolean>(COLUMNS).fill(false));
 }

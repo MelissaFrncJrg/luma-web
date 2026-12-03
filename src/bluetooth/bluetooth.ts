@@ -4,6 +4,7 @@ const COMMANDS = "7a2f0002-cb86-4b6d-8f78-38d24b9e1940";
 let device: BluetoothDevice | null = null;
 let commands: BluetoothRemoteGATTCharacteristic | null = null;
 let queue: Promise<void> = Promise.resolve();
+let jobs = 0; // envois en cours ou en attente
 let lostHandler = () => {};
 
 export function isSupported(): boolean {
@@ -49,8 +50,21 @@ export function send(packets: number[][]): Promise<void> {
       await commands.writeValueWithResponse(new Uint8Array(packet));
     }
   });
-  queue = job.catch(() => {});
+  jobs++;
+  queue = job.catch(() => {}).then(() => {
+    jobs--;
+  });
   return job;
+}
+
+// Pour un flux rapide : le paquet est ignoré si le précédent n'est pas parti.
+export function sendLive(packet: number[]) {
+  if (!commands || jobs > 0) return;
+  const job = commands.writeValueWithoutResponse(new Uint8Array(packet));
+  jobs++;
+  queue = job.catch((error) => console.error(error)).then(() => {
+    jobs--;
+  });
 }
 
 function handleDisconnection(event: Event) {

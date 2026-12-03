@@ -23,7 +23,7 @@ Pour lancer les tests : `npm test`.
 - [x] Aperçu des LED
 - [x] Écrans Message, Icônes, Dessin et Panneau
 - [x] Connexion Bluetooth et choix de couleur RGB
-- [ ] Activités
+- [x] Activités (à vérifier sur le vrai panneau)
 - [ ] Publication
 
 ## Technos
@@ -37,6 +37,7 @@ TypeScript, Vite et SCSS.
 | `index.html` | Tous les écrans |
 | `src/main.ts` | Point de départ du code |
 | `src/screens/` | Comportement de chaque écran |
+| `src/activities/` | Micro, transcription, météo, compte-tours… |
 | `src/components/` | Éléments partagés : couleurs, fenêtres, navigation |
 | `src/display/` | Police, rendu des LED et aperçu |
 | `src/bluetooth/` | Connexion, commandes et actions du panneau |

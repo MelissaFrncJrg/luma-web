@@ -163,6 +163,7 @@
               <p class="caption muted">32 × 8 · 256 LED</p>
             </div>
           </div>
+          <button class="button button--secondary" id="open-activities" type="button">Activités</button>
         </div>
         <div class="page__controls">
           <div class="group">
@@ -186,6 +187,105 @@
         <div class="page__actions">
           <button class="button button--primary" id="apply" type="button">✓&nbsp; Appliquer les réglages</button>
           <button class="button button--quiet" id="disconnect" type="button">Déconnecter</button>
+        </div>
+      </section>
+      <section class="page page--activities" id="activities" hidden>
+        <div class="page__title">
+          <h1>À afficher</h1>
+          <p class="muted">Horloge, minuteurs et animations.</p>
+        </div>
+        <p class="caption muted">Chaque lancement remplace l’affichage précédent. Les commandes de pause agissent sur le minuteur ou chronomètre actif.</p>
+        <button class="button button--quiet" id="back-to-settings" type="button">Retour aux réglages</button>
+
+        <div class="cards">
+          <article class="card">
+            <h2>Visualiseur audio</h2>
+            <p class="caption muted">Le micro anime le panneau. Le son n’est ni enregistré ni envoyé ; seules les intensités sont transmises.</p>
+            <canvas class="led-screen" id="audio-canvas" role="img" aria-label="Niveaux sonores"></canvas>
+            <button class="button button--primary" id="audio-toggle" type="button"></button>
+            <p class="caption error" id="audio-error" role="status"></p>
+            <p class="caption muted">Laisse cette page ouverte et le panneau connecté.</p>
+          </article>
+          <article class="card">
+            <h2>Transcription en direct</h2>
+            <p class="caption muted">Tes paroles défilent sur le panneau. Le navigateur peut envoyer ta voix à son service en ligne pour la reconnaître.</p>
+            <p class="speech" id="speech-text"></p>
+            <p class="caption muted" id="speech-status" role="status"></p>
+            <button class="button button--primary" id="speech-toggle" type="button"></button>
+            <p class="caption muted">Attends « À l’écoute » pour parler et garde la page ouverte. Si tu parles trop vite, l’affichage peut prendre du retard.</p>
+          </article>
+          <article class="card">
+            <h2>Compte-tours simulé</h2>
+            <canvas class="led-screen" id="rpm-canvas" role="img" aria-label="Barre du compte-tours"></canvas>
+            <div class="row label"><label for="rpm">Régime</label><span class="accent" id="rpm-value"></span></div>
+            <input class="slider" id="rpm" type="range" min="0" max="12000" step="50" value="900" />
+            <div class="row label"><label for="rpm-maximum">Maximum</label><span class="accent" id="rpm-maximum-value"></span></div>
+            <input class="slider" id="rpm-maximum" type="range" min="1000" max="12000" step="500" value="6000" />
+            <button class="button button--primary" id="rpm-toggle" type="button"></button>
+            <p class="caption error" id="rpm-error" role="status"></p>
+            <p class="caption muted">Données simulées uniquement. Ne pas utiliser cet affichage comme indicateur de conduite.</p>
+          </article>
+          <article class="card">
+            <h2>Horloge</h2>
+            <p class="caption muted">Heure, date et jour alternent. L’heure est synchronisée à la connexion.</p>
+            <button class="button button--primary" id="clock" type="button" data-send>Afficher l’horloge</button>
+          </article>
+          <article class="card">
+            <h2>Chronomètre</h2>
+            <button class="button button--primary" id="stopwatch" type="button" data-send>Démarrer à zéro</button>
+            <div class="row controls">
+              <button class="link" type="button" data-send data-control="0">Pause</button>
+              <button class="link" type="button" data-send data-control="1">Reprendre</button>
+              <button class="link" type="button" data-send data-control="2">Remise à zéro</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Minuteur</h2>
+            <form class="group" id="timer-form">
+              <label class="row">Durée en minutes <input class="number-field" id="timer-minutes" type="number" min="1" max="99" value="5" required /></label>
+              <button class="button button--primary" data-send>Lancer le minuteur</button>
+            </form>
+            <p class="caption muted">La barre indique le temps écoulé ; le panneau clignote à la fin.</p>
+            <div class="row controls">
+              <button class="link" type="button" data-send data-control="0">Pause</button>
+              <button class="link" type="button" data-send data-control="1">Reprendre</button>
+              <button class="link" type="button" data-send data-control="2">Remise à zéro</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Pomodoro</h2>
+            <p class="caption muted">25 min de concentration, puis 5 min de pause, en boucle.</p>
+            <button class="button button--primary" id="pomodoro" type="button" data-send>Démarrer Pomodoro</button>
+            <div class="row controls">
+              <button class="link" type="button" data-send data-control="0">Pause</button>
+              <button class="link" type="button" data-send data-control="1">Reprendre</button>
+              <button class="link" type="button" data-send data-control="2">Remise à zéro</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Animations</h2>
+            <label class="row">Animation
+              <select class="select" id="animation">
+                <option value="5">Cœur</option>
+                <option value="6">Étoiles</option>
+                <option value="7">Pluie</option>
+                <option value="8">Flèche</option>
+                <option value="9">Surprise</option>
+              </select>
+            </label>
+            <button class="button button--primary" id="show-animation" type="button" data-send>Afficher l’animation</button>
+          </article>
+          <article class="card">
+            <h2>Météo · Grenoble</h2>
+            <p class="caption muted">Conditions actuelles chargées sur Internet (Open-Meteo), puis envoyées au panneau.</p>
+            <button class="button button--primary" id="weather" type="button">Afficher la météo</button>
+          </article>
+          <article class="card">
+            <h2>Messages programmés</h2>
+            <p class="caption muted">Ils se déclenchent seulement pendant la connexion Bluetooth. Après redémarrage du panneau, programme-les à nouveau.</p>
+            <div class="group" id="schedules"></div>
+            <p class="caption muted">Lettres sans accents, chiffres et espaces ; 16 caractères maximum. Vide le message pour le désactiver.</p>
+          </article>
         </div>
       </section>
     </main>

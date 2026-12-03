@@ -1,0 +1,77 @@
+@use "variables" as *;
+
+.page--activities {
+  padding-bottom: 24px;
+
+  @media (min-width: $desktop) {
+    max-width: 1080px;
+  }
+
+  > .button {
+    width: fit-content;
+    padding: 0;
+  }
+}
+
+.cards {
+  columns: 1;
+  column-gap: 20px;
+
+  @media (min-width: $desktop) {
+    columns: 2;
+  }
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid $line;
+  border-radius: 20px;
+  background: $surface;
+  break-inside: avoid;
+}
+
+.led-screen {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border-radius: 12px;
+  background: $black;
+}
+
+.speech {
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $accent;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+.card .number-field {
+  width: 72px;
+}
+
+.schedule {
+  display: grid;
+  gap: 8px;
+
+  [type="time"] {
+    color-scheme: dark;
+  }
+}

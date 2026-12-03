@@ -58,9 +58,9 @@ export function setupPanel() {
   bluetooth.onConnectionLost(() => setState({ screen: "lost" }));
 }
 
-export async function display(picture: Picture | null) {
+export async function display(picture: Picture | null, draft = state.draft) {
   setState({ draft: { ...state.draft, isOn: true } });
-  displayed = { draft: state.draft, picture };
+  displayed = { draft: { ...draft, isOn: true }, picture };
   if (!(await sendContent(displayed, "Envoi Bluetooth impossible."))) return;
   showDialog({
     title: "Commande transmise",
@@ -99,6 +99,27 @@ async function clear() {
 
 function sendContent({ draft, picture }: Content, errorText: string) {
   return trySend(contentPackets(draft, picture?.grid ?? null), errorText);
+}
+
+// Lance une activité du panneau.
+export async function sendCommand(packets: number[][]) {
+  if (await trySend(packets, "Envoi Bluetooth impossible.")) {
+    showMessage("Commande transmise", "Vérifie le résultat sur le panneau.");
+  }
+}
+
+export const sendLive = bluetooth.sendLive;
+
+// Sans fenêtre de confirmation ni d'erreur.
+export async function sendQuietly(packets: number[][]): Promise<boolean> {
+  if (!bluetooth.isConnected()) return false;
+  try {
+    await bluetooth.send(packets);
+    return true;
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
 }
 
 // Renvoie true si le panneau a reçu les commandes.
