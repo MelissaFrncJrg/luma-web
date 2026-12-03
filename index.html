@@ -97,12 +97,13 @@
         <div class="page__intro">
           <div class="page__title">
             <h1>Icônes</h1>
-            <p class="muted">Choisis une icône.</p>
+            <p class="muted">Choisis une icône ou le mode 256 couleurs.</p>
           </div>
           <button class="button button--secondary" id="create-drawing" type="button">＋ Créer un dessin</button>
           <div data-preview></div>
         </div>
         <div class="page__controls">
+          <button class="button button--secondary" id="select-colors" type="button" aria-pressed="false">256 couleurs</button>
           <div class="group">
             <p class="label">Choisir une icône</p>
             <div class="tiles" id="pictograms"></div>
@@ -112,7 +113,7 @@
             <div class="scroll-list" id="drawing-favorites"></div>
           </div>
           <p class="caption muted">Icônes en 8 × 8 pixels.</p>
-          <fieldset class="group" data-palette></fieldset>
+          <fieldset class="group" id="icon-palette" data-palette></fieldset>
         </div>
         <div class="page__actions">
           <button class="button button--primary" id="display-icon" type="button">→&nbsp; Afficher sur le panneau</button>
@@ -124,7 +125,7 @@
         <div class="page__intro">
           <div class="page__title">
             <h1>Ton dessin</h1>
-            <p class="muted">Touche, puis glisse pour ajouter ou effacer les pixels.</p>
+            <p class="muted">Choisis une couleur ou la gomme, puis touche ou glisse sur les pixels.</p>
           </div>
           <div data-preview></div>
         </div>
@@ -137,6 +138,7 @@
             <div class="segments" id="squares"></div>
           </div>
           <div class="drawing-card"><div class="drawing-grid" id="drawing-grid"></div></div>
+          <div class="segments" id="drawing-tool"></div>
           <fieldset class="group" data-palette></fieldset>
           <p class="caption muted" id="drawings-full">20 dessins favoris maximum. Retire un favori pour en ajouter un nouveau.</p>
         </div>

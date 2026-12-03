@@ -1,8 +1,8 @@
 import { createSegments } from "../components/controls";
 import { showDialog } from "../components/dialog";
 import { byId } from "../utils/dom";
-import { SQUARE_SIZE, emptyDrawing, paint, pixelIndex, sameDrawing, type Drawing, type Stroke } from "../state/drawing";
-import { COLUMNS, drawingGrid } from "../display/pixelRenderer";
+import { SQUARE_SIZE, emptyDrawing, paint, pixelIndex, sameDrawing, togglePixel, type Stroke } from "../state/drawing";
+import { COLUMNS } from "../display/pixelRenderer";
 import { createPreview } from "../display/preview";
 import { MAX_FAVORITES } from "../state/savedData";
 import { onChange, setState, state } from "../state/state";
@@ -10,6 +10,7 @@ import { onChange, setState, state } from "../state/state";
 const SQUARES = COLUMNS / SQUARE_SIZE;
 
 let square = 0; // carré de 8 × 8 en cours de dessin
+let erasing = false;
 let stroke: Stroke | null = null;
 
 export function setupDrawing() {
@@ -24,11 +25,15 @@ export function setupDrawing() {
     square = index;
     setState({});
   });
+  const showTool = createSegments(byId("drawing-tool"), "Outil de dessin", ["Pinceau", "Gomme"], (index) => {
+    erasing = index === 1;
+    setState({});
+  });
 
   const validateButton = byId<HTMLButtonElement>("validate-drawing");
   const favoriteButton = byId<HTMLButtonElement>("favorite-drawing");
   validateButton.addEventListener("click", () => {
-    setState({ selectedDrawing: currentDrawing(), screen: "icons" });
+    setState({ selectedPicture: state.drawing, screen: "icons" });
   });
   favoriteButton.addEventListener("click", toggleFavorite);
   byId("back-to-icons").addEventListener("click", () => setState({ screen: "icons" }));
@@ -37,21 +42,23 @@ export function setupDrawing() {
   onChange(() => {
     if (state.screen !== "drawing") return;
     const { draft, drawing, drawingFavorites } = state;
-    const isEmpty = !drawing.includes(true);
+    const isEmpty = drawing.every((pixel) => pixel === null);
     const isFavorite = isCurrentFavorite();
     const isFull = drawingFavorites.length >= MAX_FAVORITES;
 
-    preview.update(draft, { grid: drawingGrid(drawing), label: "Dessin personnalisé" });
+    preview.update(draft, { pixels: drawing, label: "Dessin personnalisé" });
     showSquare(square);
+    showTool(erasing ? 1 : 0);
     byId("square-label").textContent = `Carré ${square + 1} sur ${SQUARES}`;
     byId("stroke-label").textContent = strokeLabel();
 
-    grid.style.setProperty("--color", draft.color);
     cells.forEach((cell, index) => {
       const pixel = cellPixel(index);
       const row = Math.floor(pixel / COLUMNS) + 1;
-      cell.ariaLabel = `Ligne ${row}, colonne ${(pixel % COLUMNS) + 1}`;
-      cell.ariaPressed = String(drawing[pixel]);
+      const color = drawing[pixel];
+      cell.ariaLabel = `Ligne ${row}, colonne ${(pixel % COLUMNS) + 1}${color ? `, couleur ${color.toUpperCase()}` : ""}`;
+      cell.ariaPressed = String(color !== null);
+      cell.style.setProperty("--color", color ?? "");
     });
 
     validateButton.disabled = isEmpty;
@@ -68,7 +75,8 @@ function createCell(index: number) {
   cell.addEventListener("click", (event) => {
     if (event.detail !== 0) return;
     const drawing = [...state.drawing];
-    drawing[cellPixel(index)] = !drawing[cellPixel(index)];
+    const pixel = cellPixel(index);
+    drawing[pixel] = togglePixel(drawing[pixel], brushColor());
     setState({ drawing });
   });
   return cell;
@@ -86,7 +94,7 @@ function setupPointer(grid: HTMLElement) {
       x: (event.clientX - box.left) / box.width,
       y: (event.clientY - box.top) / box.height,
     };
-    setState({ drawing: paint(state.drawing, stroke, point, square) });
+    setState({ drawing: paint(state.drawing, stroke, point, square, brushColor()) });
   };
   const stop = () => {
     stroke = null;
@@ -96,7 +104,7 @@ function setupPointer(grid: HTMLElement) {
   grid.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !event.isPrimary) return;
     grid.setPointerCapture(event.pointerId);
-    stroke = { mode: null, previous: null };
+    stroke = { previous: null };
     draw(event);
   });
   grid.addEventListener("pointermove", draw);
@@ -105,20 +113,20 @@ function setupPointer(grid: HTMLElement) {
 }
 
 function strokeLabel(): string {
-  if (stroke?.mode == null) return "Glisse pour dessiner";
-  return stroke.mode ? "Ajout" : "Effacement";
+  if (stroke?.color === undefined) return erasing ? "Glisse pour effacer" : "Glisse pour dessiner";
+  return stroke.color === null ? "Effacement" : "Dessin";
 }
 
-function currentDrawing(): Drawing {
-  return { pixels: state.drawing, color: state.draft.color };
+function brushColor(): string | null {
+  return erasing ? null : state.draft.color;
 }
 
 function isCurrentFavorite(): boolean {
-  return state.drawingFavorites.some((favorite) => sameDrawing(favorite, currentDrawing()));
+  return state.drawingFavorites.some((favorite) => sameDrawing(favorite, state.drawing));
 }
 
 function toggleFavorite() {
-  const drawing = currentDrawing();
+  const { drawing } = state;
   const drawingFavorites = isCurrentFavorite()
     ? state.drawingFavorites.filter((favorite) => !sameDrawing(favorite, drawing))
     : [...state.drawingFavorites, drawing];

@@ -28,6 +28,8 @@ Pour lancer les tests : `npm test`.
 - [x] Activités
 - [x] Publication
 
+Dans **Icônes**, **Créer un dessin** ouvre l’éditeur où chaque LED garde sa couleur. **256 couleurs** sélectionne une image fixe qui allume les 256 LED avec une couleur par LED. Ces affichages nécessitent le firmware ESP32 avec la caractéristique Bluetooth RGB.
+
 ## Technos
 
 TypeScript, Vite et SCSS.

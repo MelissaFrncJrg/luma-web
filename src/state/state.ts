@@ -10,10 +10,10 @@ const BACKUP_KEY = "luma.backup"; // dernière sauvegarde refusée, même en par
 interface State extends SavedData {
   screen: Screen;
   sending: boolean; // une commande est en cours d'envoi
-  selectedDrawing: Drawing | null; // dessin choisi à la place d'une icône
+  selectedPicture: Drawing | "colors" | null; // dessin ou 256 couleurs à la place d'une icône
 }
 
-export const state: State = { ...defaultData(), screen: "connection", sending: false, selectedDrawing: null };
+export const state: State = { ...defaultData(), screen: "connection", sending: false, selectedPicture: null };
 
 const listeners: (() => void)[] = [];
 

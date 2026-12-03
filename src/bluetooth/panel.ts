@@ -1,7 +1,7 @@
 import * as bluetooth from "./bluetooth";
 import { showDialog, showMessage } from "../components/dialog";
 import type { Draft } from "../state/draft";
-import { clockPacket, contentPackets } from "./packets";
+import { clockPacket, contentPackets, rgbFramePackets, settingsPacket } from "./packets";
 import type { Picture } from "../display/preview";
 import { setDraft, setState, state } from "../state/state";
 
@@ -120,7 +120,11 @@ async function clear() {
 }
 
 function sendContent({ draft, picture }: Content, errorText: string) {
-  return trySend(contentPackets(draft, picture?.grid ?? null), errorText);
+  if (draft.isOn && picture && "pixels" in picture) {
+    return trySend([settingsPacket(draft)], errorText, rgbFramePackets(picture.pixels));
+  }
+  const grid = picture && "grid" in picture ? picture.grid : null;
+  return trySend(contentPackets(draft, grid), errorText);
 }
 
 // Lance une activité du panneau.
@@ -145,14 +149,18 @@ export async function sendQuietly(packets: number[][]): Promise<boolean> {
 }
 
 // Renvoie true si le panneau a reçu les commandes.
-async function trySend(packets: number[][], errorText: string): Promise<boolean> {
+async function trySend(packets: number[][], errorText: string, rgbPackets?: number[][]): Promise<boolean> {
   setState({ sending: true });
   try {
-    await bluetooth.send(packets);
+    await bluetooth.send(packets, rgbPackets);
     return true;
   } catch (error) {
     console.error(error);
-    showMessage("Luma", errorText);
+    if (error instanceof bluetooth.RgbUnavailableError) {
+      showMessage("Mise à jour du panneau requise", "Mets à jour le programme de l’ESP32 pour afficher les dessins et les 256 couleurs.");
+    } else {
+      showMessage("Luma", errorText);
+    }
     return false;
   } finally {
     setState({ sending: false });

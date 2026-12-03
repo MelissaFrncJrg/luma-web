@@ -3,6 +3,7 @@ import { SCROLL_INTERVAL, type Draft, type Speed } from "../state/draft";
 import { glyphs } from "../display/pixelFont";
 import {
   COLUMNS,
+  ROWS,
   appearancePages,
   emptyGrid,
   messageGrid,
@@ -15,6 +16,7 @@ import {
 // Commandes du programme Arduino (voir le tableau Bluetooth de CLAUDE.md).
 const SETTINGS = 0x0a;
 const FRAME = 0x20;
+const RGB_FRAME = 0x22;
 const COLUMNS_START = 0x30;
 const COLUMNS_DATA = 0x31;
 const COLUMNS_END = 0x32;
@@ -32,7 +34,7 @@ const RPM_STATE = 0x61;
 export const AUDIO_STOP = [AUDIO_STATE, 0];
 export const RPM_STOP = [RPM_STATE, 0];
 
-const COLUMNS_PER_PACKET = 17;
+const DATA_BYTES_PER_PACKET = 17;
 
 // picture : icône ou dessin à envoyer à la place du message.
 export function contentPackets(draft: Draft, picture: Grid | null): number[][] {
@@ -102,6 +104,17 @@ export function framePackets(grid: Grid): number[][] {
   ];
 }
 
+// Image RGB : trois octets par LED, ligne par ligne.
+export function rgbFramePackets(pixels: readonly (string | null)[]): number[][] {
+  if (pixels.length !== COLUMNS * ROWS) throw new RangeError("Dimension de l’image RGB invalide");
+  const bytes = pixels.flatMap((pixel) => toChannels(pixel ?? "#000000"));
+  const packets: number[][] = [];
+  for (let offset = 0; offset < bytes.length; offset += DATA_BYTES_PER_PACKET) {
+    packets.push([RGB_FRAME, ...twoBytes(offset), ...bytes.slice(offset, offset + DATA_BYTES_PER_PACKET)]);
+  }
+  return packets;
+}
+
 function appearancePackets(draft: Draft): number[][] {
   const pages = appearancePages(draft.message);
   const columns = pages.flatMap((message) =>
@@ -112,8 +125,8 @@ function appearancePackets(draft: Draft): number[][] {
 
 function columnPackets(columns: number[], speed: Speed): number[][] {
   const packets = [[COLUMNS_START, ...twoBytes(columns.length), SCROLL_INTERVAL[speed]]];
-  for (let i = 0; i < columns.length; i += COLUMNS_PER_PACKET) {
-    packets.push([COLUMNS_DATA, ...twoBytes(i), ...columns.slice(i, i + COLUMNS_PER_PACKET)]);
+  for (let i = 0; i < columns.length; i += DATA_BYTES_PER_PACKET) {
+    packets.push([COLUMNS_DATA, ...twoBytes(i), ...columns.slice(i, i + DATA_BYTES_PER_PACKET)]);
   }
   return [...packets, [COLUMNS_END]];
 }

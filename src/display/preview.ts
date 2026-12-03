@@ -2,17 +2,15 @@ import pauseIcon from "../assets/icons/pause.svg";
 import playIcon from "../assets/icons/play.svg";
 import { SCROLL_INTERVAL, defaultDraft, type Draft, type Speed } from "../state/draft";
 import { drawLeds } from "./ledCanvas";
-import { COLUMNS, ROWS, emptyGrid, messageGrid, shouldScroll, type Grid } from "./pixelRenderer";
+import type { Drawing } from "../state/drawing";
+import { COLUMNS, ROWS, drawingGrid, emptyGrid, messageGrid, shouldScroll, type Grid } from "./pixelRenderer";
 
 const REVEAL_STEP = 100; // Apparition : 4 colonnes toutes les 100 ms
 
 const PAGE_DURATION: Record<Speed, number> = { Lente: 4000, Normale: 3000, Rapide: 2400 };
 
 // Icône ou dessin : remplace le message dans l'aperçu et reste fixe.
-export interface Picture {
-  grid: Grid;
-  label: string;
-}
+export type Picture = { grid: Grid; label: string } | { pixels: Drawing; label: string };
 
 export function createPreview(container: HTMLElement) {
   container.classList.add("preview");
@@ -45,7 +43,7 @@ export function createPreview(container: HTMLElement) {
     if (contentChanged) elapsed = 0;
     draft = newDraft;
     picture = newPicture;
-    modeLabel.textContent = draft.scrollMode;
+    modeLabel.textContent = picture ? "Fixe" : draft.scrollMode;
     canvas.ariaLabel = draft.isOn ? `Aperçu : ${picture?.label ?? draft.message}` : "Aperçu éteint";
     restart();
   }
@@ -73,7 +71,8 @@ export function createPreview(container: HTMLElement) {
 
   function draw() {
     if (picture) {
-      drawLeds(canvas, draft.isOn ? picture.grid : emptyGrid(), draft.color, draft.brightness);
+      const grid = "pixels" in picture ? drawingGrid(picture.pixels) : picture.grid;
+      drawLeds(canvas, draft.isOn ? grid : emptyGrid(), draft.color, draft.brightness);
       return;
     }
     const { step, visibleColumns } = animationState();
