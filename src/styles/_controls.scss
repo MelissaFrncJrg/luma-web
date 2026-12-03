@@ -1,0 +1,206 @@
+@use "variables" as *;
+
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 4px 0 12px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+
+  &:focus-within {
+    border-color: $accent;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+  color: $accent;
+}
+
+.palette {
+  display: flex;
+  justify-content: space-between;
+  max-width: 400px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  input {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    border-radius: 50%;
+    appearance: none;
+    background: var(--color);
+    cursor: pointer;
+  }
+
+  &:has(:checked) {
+    box-shadow: inset 0 0 0 1px $text;
+  }
+
+  input:checked::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid $ink;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+}
+
+.scroll-list {
+  display: flex;
+  gap: 8px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+}
+
+.chip {
+  flex: none;
+  max-width: 100%;
+  min-width: 90px;
+  min-height: 44px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+  color: $muted;
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    background: $raised;
+    border-color: $accent;
+    color: $accent;
+  }
+}
+
+.segments {
+  display: flex;
+  padding: 4px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $black;
+
+  button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: $muted;
+    cursor: pointer;
+    transition: background $transition;
+
+    &[aria-pressed="true"] {
+      background: $raised;
+      color: $text;
+    }
+  }
+}
+
+.slider {
+  width: 100%;
+  height: 44px;
+  margin: -8px 0;
+  appearance: none;
+  background: linear-gradient($accent, $accent) left / var(--value) 4px no-repeat,
+    linear-gradient($raised, $raised) center / 100% 4px no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    appearance: none;
+    background: $accent;
+  }
+
+  &::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: $accent;
+  }
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 9px 0; // zone de 44 px de haut
+  border-radius: 13px;
+  appearance: none;
+  background: $raised;
+  cursor: pointer;
+  transition: background $transition;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $muted;
+    transition: transform $transition;
+  }
+
+  &:checked {
+    background: $accent;
+
+    &::after {
+      background: $ink;
+      transform: translateX(18px);
+    }
+  }
+}

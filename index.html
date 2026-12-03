@@ -13,22 +13,169 @@
   <body>
     <header class="header">
       <div class="logo">luma<img src="/src/assets/icons/logo-dot.svg" alt="" /></div>
-      <div class="connection">
+      <button class="connection" id="connection-status" type="button">
         <img src="/src/assets/icons/status-offline.svg" alt="" />
         Hors ligne
         <img src="/src/assets/icons/bluetooth.svg" alt="" />
-      </div>
+      </button>
     </header>
 
-    <main class="page">
-      <div class="page__title">
-        <h1>Connecte ton panneau</h1>
-        <p class="muted">Allume-le et active le Bluetooth.</p>
-      </div>
-      <div id="preview"></div>
-      <p class="caption muted">Sans compte · Bluetooth</p>
-      <button class="button button--primary" type="button">Connecter</button>
-      <button class="button button--quiet page__bottom" type="button">Mon panneau n’apparaît pas</button>
+    <main>
+      <section class="page page--single" id="connection">
+        <div class="page__title">
+          <h1>Connecte ton panneau</h1>
+          <p class="muted">Allume-le et active le Bluetooth.</p>
+        </div>
+        <div data-preview></div>
+        <p class="caption muted">Sans compte · Bluetooth</p>
+        <button class="button button--primary" id="connect" type="button">Connecter</button>
+        <button class="button button--quiet page__bottom" id="help" type="button">Mon panneau n’apparaît pas</button>
+      </section>
+
+      <section class="page" id="message" hidden>
+        <div class="page__intro">
+          <div class="page__title">
+            <h1>Ton message</h1>
+            <p class="muted">Écris, puis affiche.</p>
+          </div>
+          <div data-preview></div>
+        </div>
+        <div class="page__controls">
+          <label class="row label">Mode d’affichage <select class="select" data-scroll-mode></select></label>
+          <div class="group">
+            <div class="row">
+              <label class="label" for="message-input">Ton message</label>
+              <span class="caption muted" id="message-count"></span>
+            </div>
+            <div class="field">
+              <input id="message-input" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="message-hint" />
+              <button class="icon-button" id="message-favorite" type="button"><img alt="" /></button>
+            </div>
+            <p class="caption muted" id="message-hint"></p>
+          </div>
+          <fieldset class="group" data-palette></fieldset>
+          <div class="group">
+            <p class="label">Favoris</p>
+            <p class="caption muted" id="no-favorite">Touche l’étoile pour garder tes mots préférés.</p>
+            <div class="scroll-list" id="favorites"></div>
+            <p class="caption muted" id="favorites-full">20 favoris maximum. Retire-en un avec l’étoile pour en ajouter un autre.</p>
+          </div>
+        </div>
+        <div class="page__actions">
+          <button class="button button--primary" type="button" disabled>→&nbsp; Afficher sur le panneau</button>
+          <button class="button button--quiet" type="button" disabled>Effacer le panneau</button>
+        </div>
+      </section>
+
+      <section class="page" id="icons" hidden>
+        <div class="page__intro">
+          <div class="page__title">
+            <h1>Icônes</h1>
+            <p class="muted">Choisis une icône.</p>
+          </div>
+          <button class="button button--secondary" id="create-drawing" type="button">＋ Créer un dessin</button>
+          <div data-preview></div>
+        </div>
+        <div class="page__controls">
+          <div class="group">
+            <p class="label">Choisir une icône</p>
+            <div class="tiles" id="pictograms"></div>
+          </div>
+          <div class="group" id="drawing-favorites-group">
+            <p class="label">Dessins favoris</p>
+            <div class="scroll-list" id="drawing-favorites"></div>
+          </div>
+          <p class="caption muted">Icônes en 8 × 8 pixels.</p>
+          <fieldset class="group" data-palette></fieldset>
+        </div>
+        <div class="page__actions">
+          <button class="button button--primary" type="button" disabled>→&nbsp; Afficher sur le panneau</button>
+          <button class="button button--quiet" type="button" disabled>Effacer le panneau</button>
+        </div>
+      </section>
+
+      <section class="page" id="drawing" hidden>
+        <div class="page__intro">
+          <div class="page__title">
+            <h1>Ton dessin</h1>
+            <p class="muted">Touche, puis glisse pour ajouter ou effacer les pixels.</p>
+          </div>
+          <div data-preview></div>
+        </div>
+        <div class="page__controls">
+          <div class="group">
+            <div class="row">
+              <span class="label" id="square-label"></span>
+              <span class="caption muted" id="stroke-label"></span>
+            </div>
+            <div class="segments" id="squares"></div>
+          </div>
+          <div class="drawing-card"><div class="drawing-grid" id="drawing-grid"></div></div>
+          <fieldset class="group" data-palette></fieldset>
+          <p class="caption muted" id="drawings-full">20 dessins favoris maximum. Retire un favori pour en ajouter un nouveau.</p>
+        </div>
+        <div class="page__actions">
+          <button class="button button--primary" id="validate-drawing" type="button">Valider le dessin</button>
+          <div class="row">
+            <button class="button button--quiet" id="favorite-drawing" type="button"></button>
+            <button class="button button--quiet" id="back-to-icons" type="button">Retour aux icônes</button>
+          </div>
+          <button class="button button--quiet" id="clear-drawing" type="button">Effacer le dessin</button>
+        </div>
+      </section>
+
+      <section class="page" id="settings" hidden>
+        <div class="page__intro">
+          <div class="page__title">
+            <h1>Réglages</h1>
+            <p class="muted">Ajuste ton panneau.</p>
+          </div>
+          <div class="device">
+            <img src="/src/assets/icons/panel.svg" alt="" />
+            <div>
+              <p class="device__name">Luma</p>
+              <p class="caption muted">32 × 8 · 256 LED</p>
+            </div>
+          </div>
+        </div>
+        <div class="page__controls">
+          <div class="group">
+            <div class="row label">
+              <label for="brightness">Luminosité</label>
+              <span class="accent" id="brightness-value"></span>
+            </div>
+            <input class="slider" id="brightness" type="range" min="0" max="100" />
+            <div class="row caption muted" aria-hidden="true"><span>Discrète</span><span>Intense</span></div>
+          </div>
+          <div class="group">
+            <label class="row label">Mode d’affichage <select class="select" data-scroll-mode></select></label>
+            <p class="caption muted">Auto : défile au-delà de 5 caractères. Apparition : un mot par écran, découpé après 5 caractères.</p>
+          </div>
+          <div class="group">
+            <div class="row label"><span>Vitesse</span><span class="accent" id="speed-value"></span></div>
+            <div class="segments" id="speeds"></div>
+          </div>
+          <label class="row label">Panneau allumé <input class="switch" id="power" type="checkbox" role="switch" /></label>
+        </div>
+        <div class="page__actions">
+          <button class="button button--primary" type="button" disabled>✓&nbsp; Appliquer les réglages</button>
+          <button class="button button--quiet" id="disconnect" type="button">Déconnecter</button>
+        </div>
+      </section>
     </main>
+
+    <nav class="tabs" id="tabs" aria-label="Navigation principale" hidden>
+      <button class="tab tab--message" type="button" data-tab="message">Message</button>
+      <button class="tab tab--icons" type="button" data-tab="icons">Icônes</button>
+      <button class="tab tab--settings" type="button" data-tab="settings">Panneau</button>
+    </nav>
+
+    <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
+      <img id="dialog-icon" alt="" />
+      <h1 id="dialog-title"></h1>
+      <p class="muted" id="dialog-text"></p>
+      <button class="button button--primary" id="dialog-confirm" type="button"></button>
+      <button class="button button--quiet" id="dialog-cancel" type="button"></button>
+    </dialog>
   </body>
 </html>

@@ -1,7 +1,16 @@
 import { expect, test } from "vitest";
 import { defaultDraft } from "./draft";
 import { glyphs } from "./pixelFont";
-import { appearancePages, messageGrid, normalize, shouldScroll } from "./pixelRenderer";
+import { PICTOGRAMS } from "./pictograms";
+import {
+  appearancePages,
+  drawingGrid,
+  messageGrid,
+  normalize,
+  pictogramGrid,
+  shouldScroll,
+  validationError,
+} from "./pixelRenderer";
 
 const isLit = (grid: boolean[][]) => grid.flat().includes(true);
 
@@ -51,4 +60,29 @@ test("le mode Apparition affiche un mot par écran", () => {
   const fixed = (message: string) => messageGrid({ ...defaultDraft, message, scrollMode: "Fixe" });
   expect(messageGrid(draft, 0)).toEqual(fixed("SALUT"));
   expect(messageGrid(draft, 1)).toEqual(fixed("MONDE"));
+});
+
+test("valide le message", () => {
+  expect(validationError("À BIENTÔT (A)=B-C_D")).toBeNull();
+  expect(validationError("Bonjour 🐈")).not.toBeNull();
+  expect(validationError(" \n")).not.toBeNull();
+  expect(validationError("A".repeat(60))).toBeNull();
+  expect(validationError("A".repeat(61))).not.toBeNull();
+});
+
+test("centre les icônes sans les déformer", () => {
+  for (const { bits } of Object.values(PICTOGRAMS)) {
+    const grid = pictogramGrid(bits);
+    const rows = grid.map((row) => row.slice(12, 20).map(Number).join(""));
+    expect(rows.join("/")).toBe(bits);
+  }
+});
+
+test("le dessin couvre tout le panneau", () => {
+  const pixels = Array(256).fill(false);
+  pixels[8] = pixels[255] = true;
+  const grid = drawingGrid(pixels);
+  expect(grid[0][8]).toBe(true);
+  expect(grid[7][31]).toBe(true);
+  expect(grid.flat().filter(Boolean)).toHaveLength(2);
 });

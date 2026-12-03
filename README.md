@@ -21,12 +21,12 @@ Pour lancer les tests : `npm test`.
 
 - [x] Base du projet : couleurs, police, boutons, page d'accueil
 - [x] Aperçu des LED
-- [ ] Écrans Message, Icônes, Dessin et Panneau
+- [x] Écrans Message, Icônes, Dessin et Panneau
 - [ ] Connexion Bluetooth
 - [ ] Activités
 - [ ] Publication
 
-Seul le bouton pause de l’aperçu est actif pour l’instant.
+Les boutons qui envoient au panneau sont désactivés en attendant le Bluetooth.
 
 ## Technos
 
@@ -36,12 +36,13 @@ TypeScript, Vite et SCSS.
 
 | Chemin | Contenu |
 |---|---|
-| `index.html` | Page d'accueil |
+| `index.html` | Tous les écrans |
 | `src/main.ts` | Point de départ du code |
-| `src/draft.ts` | Contenu et réglages de départ |
-| `src/pixelFont.ts` | Dessin des caractères |
-| `src/pixelRenderer.ts` | Calcul des LED à allumer |
+| `src/screens/` | Comportement de chaque écran |
+| `src/state.ts` | Données et sauvegarde |
+| `src/pixelRenderer.ts` | Règles du message et LED à allumer |
 | `src/preview.ts` | Aperçu animé |
+| `src/drawing.ts` | Règles du dessin |
 | `src/styles/` | Styles SCSS |
 | `src/assets/` | Police et icônes |
 | `CLAUDE.md` | Design, règles et protocole Bluetooth |

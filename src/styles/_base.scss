@@ -17,8 +17,19 @@ body {
 }
 
 h1,
-p {
+p,
+fieldset {
   margin: 0;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 h1 {
@@ -28,8 +39,11 @@ h1 {
   letter-spacing: -0.7px;
 }
 
-button {
+button,
+input,
+select {
   font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
@@ -39,6 +53,26 @@ button {
 
 .muted {
   color: $muted;
+}
+
+.accent {
+  color: $accent;
+}
+
+.error {
+  color: $error;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .caption {

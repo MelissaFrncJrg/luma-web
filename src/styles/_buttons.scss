@@ -29,15 +29,11 @@
 .button--secondary {
   border-color: $line;
   background: $raised;
-  color: $text;
+  color: $muted;
+  font-weight: 700;
 }
 
 .button--quiet {
   color: $muted;
   font-weight: 700;
-}
-
-.button--danger {
-  border-color: $error;
-  color: $error;
 }

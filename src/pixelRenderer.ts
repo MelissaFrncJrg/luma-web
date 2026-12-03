@@ -4,13 +4,29 @@ import { glyphs } from "./pixelFont";
 export const COLUMNS = 32;
 export const ROWS = 8;
 const LETTER_WIDTH = 6; // 5 colonnes et 1 colonne vide
-const PAGE_LENGTH = 5;
+export const PAGE_LENGTH = 5;
+export const MAX_MESSAGE_LENGTH = 60;
+const PICTOGRAM_WIDTH = 8;
 const SCROLL_GAP = 6;
 
 export type Grid = boolean[][];
 
 export function normalize(message: string): string {
   return message.normalize("NFC").toUpperCase();
+}
+
+// Renvoie le texte de l'erreur, ou null si le message peut être affiché.
+export function validationError(message: string): string | null {
+  const text = normalize(message);
+  if (text.trim() === "") return "Écris un message avant de l’afficher.";
+  if ([...text].length > MAX_MESSAGE_LENGTH) {
+    return `Ton message peut contenir ${MAX_MESSAGE_LENGTH} caractères maximum.`;
+  }
+  const unsupported = new Set([...text].filter((letter) => !(letter in glyphs)));
+  if (unsupported.size > 0) {
+    return `Caractères non pris en charge : ${[...unsupported].join("")}`;
+  }
+  return null;
 }
 
 function textWidth(text: string): number {
@@ -56,7 +72,18 @@ export function messageGrid(draft: Draft, step = 0): Grid {
   return grid;
 }
 
-function emptyGrid(): Grid {
+export function pictogramGrid(bits: string): Grid {
+  const grid = emptyGrid();
+  drawGlyph(grid, bits, (COLUMNS - PICTOGRAM_WIDTH) / 2);
+  return grid;
+}
+
+// Un dessin est une liste de 256 LED, ligne par ligne.
+export function drawingGrid(pixels: boolean[]): Grid {
+  return emptyGrid().map((_, y) => pixels.slice(y * COLUMNS, (y + 1) * COLUMNS));
+}
+
+export function emptyGrid(): Grid {
   return Array.from({ length: ROWS }, () => Array<boolean>(COLUMNS).fill(false));
 }
 
