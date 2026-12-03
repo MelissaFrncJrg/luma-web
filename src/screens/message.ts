@@ -2,6 +2,7 @@ import starFilledIcon from "../assets/icons/star-filled.svg";
 import starIcon from "../assets/icons/star.svg";
 import { byId } from "../dom";
 import { MAX_MESSAGE_LENGTH, PAGE_LENGTH, appearancePages, normalize, validationError } from "../pixelRenderer";
+import { confirmClear, display } from "../panel";
 import { createPreview } from "../preview";
 import { MAX_FAVORITES, onChange, setDraft, setState, state } from "../state";
 
@@ -12,6 +13,10 @@ export function setupMessage() {
   const hint = byId("message-hint");
 
   input.addEventListener("input", () => setDraft({ message: input.value }));
+  const displayButton = byId<HTMLButtonElement>("display-message");
+  const clearButton = byId<HTMLButtonElement>("clear-from-message");
+  displayButton.addEventListener("click", () => display(null));
+  clearButton.addEventListener("click", confirmClear);
   favoriteButton.addEventListener("click", toggleFavorite);
 
   onChange(() => {
@@ -32,6 +37,8 @@ export function setupMessage() {
     favoriteButton.ariaLabel = isFavorite ? "Retirer des favoris" : "Ajouter aux favoris";
     favoriteButton.disabled = error !== null || (!isFavorite && isFull);
 
+    displayButton.disabled = error !== null || state.sending;
+    clearButton.disabled = state.sending;
     byId("no-favorite").hidden = favorites.length > 0;
     byId("favorites-full").hidden = !isFull;
     byId("favorites").replaceChildren(...favorites.map(createFavorite));

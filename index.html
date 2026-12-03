@@ -14,8 +14,8 @@
     <header class="header">
       <div class="logo">luma<img src="/src/assets/icons/logo-dot.svg" alt="" /></div>
       <button class="connection" id="connection-status" type="button">
-        <img src="/src/assets/icons/status-offline.svg" alt="" />
-        Hors ligne
+        <img id="status-icon" src="/src/assets/icons/status-offline.svg" alt="" />
+        <span id="status-text">Hors ligne</span>
         <img src="/src/assets/icons/bluetooth.svg" alt="" />
       </button>
     </header>
@@ -30,6 +30,32 @@
         <p class="caption muted">Sans compte · Bluetooth</p>
         <button class="button button--primary" id="connect" type="button">Connecter</button>
         <button class="button button--quiet page__bottom" id="help" type="button">Mon panneau n’apparaît pas</button>
+      </section>
+
+      <section class="page page--single" id="connecting" hidden>
+        <div class="page__title">
+          <h1>Connexion…</h1>
+          <p class="muted" role="status">Connexion au panneau en cours.</p>
+        </div>
+        <img class="connecting-image" src="/src/assets/icons/connecting.svg" alt="" />
+        <p class="device__name accent">Luma</p>
+        <button class="button button--quiet page__bottom" id="cancel-connection" type="button">Annuler</button>
+      </section>
+
+      <section class="page page--single" id="lost" hidden>
+        <div class="page__title">
+          <h1>Connexion perdue</h1>
+          <p class="muted">La connexion Bluetooth a été interrompue. Ton message est gardé.</p>
+        </div>
+        <div class="lost-card">
+          <img src="/src/assets/icons/lost.svg" alt="" />
+          <p class="device__name">Message sauvegardé</p>
+          <p class="muted">Reconnecte-toi pour continuer.</p>
+        </div>
+        <div class="page__bottom">
+          <button class="button button--primary" id="reconnect" type="button">↻&nbsp; Reconnecter</button>
+          <button class="button button--quiet" id="back-home" type="button">Revenir à l’accueil</button>
+        </div>
       </section>
 
       <section class="page" id="message" hidden>
@@ -62,8 +88,8 @@
           </div>
         </div>
         <div class="page__actions">
-          <button class="button button--primary" type="button" disabled>→&nbsp; Afficher sur le panneau</button>
-          <button class="button button--quiet" type="button" disabled>Effacer le panneau</button>
+          <button class="button button--primary" id="display-message" type="button">→&nbsp; Afficher sur le panneau</button>
+          <button class="button button--quiet" id="clear-from-message" type="button">Effacer le panneau</button>
         </div>
       </section>
 
@@ -89,8 +115,8 @@
           <fieldset class="group" data-palette></fieldset>
         </div>
         <div class="page__actions">
-          <button class="button button--primary" type="button" disabled>→&nbsp; Afficher sur le panneau</button>
-          <button class="button button--quiet" type="button" disabled>Effacer le panneau</button>
+          <button class="button button--primary" id="display-icon" type="button">→&nbsp; Afficher sur le panneau</button>
+          <button class="button button--quiet" id="clear-from-icons" type="button">Effacer le panneau</button>
         </div>
       </section>
 
@@ -158,7 +184,7 @@
           <label class="row label">Panneau allumé <input class="switch" id="power" type="checkbox" role="switch" /></label>
         </div>
         <div class="page__actions">
-          <button class="button button--primary" type="button" disabled>✓&nbsp; Appliquer les réglages</button>
+          <button class="button button--primary" id="apply" type="button">✓&nbsp; Appliquer les réglages</button>
           <button class="button button--quiet" id="disconnect" type="button">Déconnecter</button>
         </div>
       </section>
@@ -174,6 +200,7 @@
       <img id="dialog-icon" alt="" />
       <h1 id="dialog-title"></h1>
       <p class="muted" id="dialog-text"></p>
+      <div id="dialog-preview" hidden></div>
       <button class="button button--primary" id="dialog-confirm" type="button"></button>
       <button class="button button--quiet" id="dialog-cancel" type="button"></button>
     </dialog>

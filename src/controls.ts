@@ -1,37 +1,11 @@
-import { COLORS, SCROLL_MODES, type Color, type ScrollMode } from "./draft";
+import { setupColorPicker } from "./colorPicker";
+import { SCROLL_MODES, type ScrollMode } from "./draft";
 import { onChange, setDraft, state } from "./state";
 
 // Réglages présents sur plusieurs écrans : couleur et mode d'affichage.
 export function setupControls() {
-  document.querySelectorAll<HTMLElement>("[data-palette]").forEach(setupPalette);
+  document.querySelectorAll<HTMLElement>("[data-palette]").forEach(setupColorPicker);
   document.querySelectorAll<HTMLSelectElement>("[data-scroll-mode]").forEach(setupScrollMode);
-}
-
-function setupPalette(container: HTMLElement, index: number) {
-  const swatches = Object.entries(COLORS).map(
-    ([name, value]) => `
-      <label class="swatch" style="--color: ${value}">
-        <input type="radio" name="color-${index}" value="${name}" aria-label="${name}" />
-      </label>`,
-  );
-  container.innerHTML = `
-    <legend class="visually-hidden">Couleur</legend>
-    <div class="row">
-      <span class="label">Couleur</span>
-      <span class="caption muted" data-color-name></span>
-    </div>
-    <div class="palette">${swatches.join("")}</div>`;
-
-  const colorName = container.querySelector("[data-color-name]")!;
-  const inputs = container.querySelectorAll("input");
-  inputs.forEach((input) => {
-    input.addEventListener("change", () => setDraft({ color: input.value as Color }));
-  });
-
-  onChange(() => {
-    colorName.textContent = state.draft.color;
-    inputs.forEach((input) => (input.checked = input.value === state.draft.color));
-  });
 }
 
 function setupScrollMode(select: HTMLSelectElement) {

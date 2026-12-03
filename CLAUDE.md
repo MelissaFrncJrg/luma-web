@@ -4,7 +4,7 @@ Version web de Luma, une application qui commande un panneau de LED par Bluetoot
 Elle doit reprendre le design du Figma et des applications existantes. S'ils diffèrent, le visuel de l'application iOS l'emporte.
 Interface en français, tutoiement, sans compte.
 
-État au 3 décembre 2026 : base, aperçu et écrans développés, vérifiés dans Chrome. Bluetooth et Activités pas encore codés. « Connecter » ouvre provisoirement les écrans sans panneau.
+État au 3 décembre 2026 : base, aperçu, écrans et Bluetooth développés. Connexion, affichage, couleurs et coupures vérifiés sur le vrai panneau. Activités pas encore codées.
 
 ## Le projet
 
@@ -97,7 +97,7 @@ Le guide du design system parle encore de 38 × 9, de 64 × 8 et de deux panneau
 - Caractères : A-Z, 0-9, espace, `! ? . , : ' - + / ( ) = _`, É È Ê À Ç Ù Ô Ï. Les autres bloquent l'envoi.
 - Défilement : Auto (au-delà de 5 caractères), Fixe, Toujours, Apparition (mot par mot).
 - Vitesses : 100, 50 ou 20 ms par colonne. En Apparition : 4, 3 ou 2,4 s par écran.
-- Six icônes 8 × 8, dessin personnel, six couleurs, luminosité de 0 à 100 %.
+- Six icônes 8 × 8, dessin personnel, six couleurs et un choix RGB libre (0 à 255 par canal, web seulement), luminosité de 0 à 100 %.
 - Favoris : 20 messages et 20 dessins maximum.
 - Valeurs de départ : MERCI, Citron, Sourire, 40 %, Auto, Normale, allumé ; favoris MERCI, BONJOUR, À BIENTÔT.
 - Sauvegarde locale. Une coupure Bluetooth garde le brouillon.
@@ -162,6 +162,7 @@ Pas de Flutter : Flutter web dessine sa propre interface et n'utilise pas de SCS
 - Lire le node Figma avant de coder un écran, puis comparer les captures.
 - Pour le rendu et les paquets, réutiliser les cas de `../luma-ios/LumaTests`.
 - Toujours distinguer : développé, testé en simulation, testé sur le vrai panneau.
+- `main` est protégée : passer par une branche et une PR, avec un message et une description courts.
 - Une écriture Bluetooth réussie ne prouve pas que les LED sont allumées.
 
 ## Décisions (3 décembre 2026)

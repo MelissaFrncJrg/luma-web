@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { defaultDraft } from "./draft";
 import { emptyDrawing } from "./drawing";
-import { isValid, type SavedData } from "./state";
+import { isValid, migrateColors, type SavedData } from "./state";
 
 const data = (): SavedData => ({
   draft: defaultDraft,
@@ -19,6 +19,20 @@ test("refuse des données abîmées", () => {
   expect(isValid({ ...data(), favorites: ["🐈"] })).toBe(false);
   expect(isValid({ ...data(), favorites: Array(21).fill("MERCI") })).toBe(false);
   expect(isValid({ ...data(), drawing: [true] })).toBe(false);
-  const emptyFavorite = { pixels: emptyDrawing(), color: "Citron" as const };
+  const emptyFavorite = { pixels: emptyDrawing(), color: "#d9ff85" };
   expect(isValid({ ...data(), drawingFavorites: [emptyFavorite] })).toBe(false);
+});
+
+test("convertit les anciens noms de couleur", () => {
+  const old = { ...data(), draft: { ...defaultDraft, color: "Azur" } };
+  migrateColors(old);
+  expect(old.draft.color).toBe("#82c8ff");
+  expect(isValid(old)).toBe(true);
+});
+
+test("accepte toutes les couleurs RGB et refuse le reste", () => {
+  const withColor = (color: string) => isValid({ ...data(), draft: { ...defaultDraft, color } });
+  expect(withColor("#000000")).toBe(true);
+  expect(withColor("#0a64ff")).toBe(true);
+  expect(withColor("bleu")).toBe(false);
 });

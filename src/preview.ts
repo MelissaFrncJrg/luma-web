@@ -1,16 +1,15 @@
 import pauseIcon from "./assets/icons/pause.svg";
 import playIcon from "./assets/icons/play.svg";
-import { defaultDraft, type Draft, type Speed } from "./draft";
+import { SCROLL_INTERVAL, defaultDraft, type Draft, type Speed } from "./draft";
 import { drawLeds } from "./ledCanvas";
 import { COLUMNS, ROWS, emptyGrid, messageGrid, shouldScroll, type Grid } from "./pixelRenderer";
 
 const REVEAL_STEP = 100; // Apparition : 4 colonnes toutes les 100 ms
 
-const SCROLL_INTERVAL: Record<Speed, number> = { Lente: 100, Normale: 50, Rapide: 20 };
 const PAGE_DURATION: Record<Speed, number> = { Lente: 4000, Normale: 3000, Rapide: 2400 };
 
 // Icône ou dessin : remplace le message dans l'aperçu et reste fixe.
-interface Picture {
+export interface Picture {
   grid: Grid;
   label: string;
 }

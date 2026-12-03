@@ -3,31 +3,40 @@ import { sameDrawing, type Drawing } from "../drawing";
 import { drawLeds } from "../ledCanvas";
 import { PICTOGRAMS, type Pictogram } from "../pictograms";
 import { COLUMNS, drawingGrid, pictogramGrid } from "../pixelRenderer";
-import { createPreview } from "../preview";
+import { confirmClear, display } from "../panel";
+import { createPreview, type Picture } from "../preview";
 import { onChange, setDraft, setState, state } from "../state";
 
 export function setupIcons() {
   const preview = createPreview(document.querySelector<HTMLElement>("#icons [data-preview]")!);
   const tiles = Object.keys(PICTOGRAMS).map((name) => createTile(name as Pictogram));
   byId("pictograms").append(...tiles.map(({ button }) => button));
+  const displayButton = byId<HTMLButtonElement>("display-icon");
+  const clearButton = byId<HTMLButtonElement>("clear-from-icons");
+  displayButton.addEventListener("click", () => display(currentPicture()));
+  clearButton.addEventListener("click", confirmClear);
   byId("create-drawing").addEventListener("click", () => setState({ screen: "drawing" }));
 
   onChange(() => {
     if (state.screen !== "icons") return;
     const { draft, selectedDrawing, drawingFavorites } = state;
 
-    preview.update(
-      draft,
-      selectedDrawing
-        ? { grid: drawingGrid(selectedDrawing.pixels), label: "Dessin personnalisé" }
-        : { grid: pictogramGrid(PICTOGRAMS[draft.pictogram].bits), label: draft.pictogram },
-    );
+    preview.update(draft, currentPicture());
+    displayButton.disabled = state.sending;
+    clearButton.disabled = state.sending;
     tiles.forEach(({ name, button }) => {
       button.ariaPressed = String(!selectedDrawing && name === draft.pictogram);
     });
     byId("drawing-favorites-group").hidden = drawingFavorites.length === 0;
     byId("drawing-favorites").replaceChildren(...drawingFavorites.map(createFavorite));
   });
+}
+
+function currentPicture(): Picture {
+  const { draft, selectedDrawing } = state;
+  return selectedDrawing
+    ? { grid: drawingGrid(selectedDrawing.pixels), label: "Dessin personnalisé" }
+    : { grid: pictogramGrid(PICTOGRAMS[draft.pictogram].bits), label: draft.pictogram };
 }
 
 function createTile(name: Pictogram) {

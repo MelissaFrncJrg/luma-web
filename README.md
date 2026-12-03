@@ -22,11 +22,9 @@ Pour lancer les tests : `npm test`.
 - [x] Base du projet : couleurs, police, boutons, page d'accueil
 - [x] Aperçu des LED
 - [x] Écrans Message, Icônes, Dessin et Panneau
-- [ ] Connexion Bluetooth
+- [x] Connexion Bluetooth et choix de couleur RGB
 - [ ] Activités
 - [ ] Publication
-
-Les boutons qui envoient au panneau sont désactivés en attendant le Bluetooth.
 
 ## Technos
 
@@ -40,6 +38,9 @@ TypeScript, Vite et SCSS.
 | `src/main.ts` | Point de départ du code |
 | `src/screens/` | Comportement de chaque écran |
 | `src/state.ts` | Données et sauvegarde |
+| `src/bluetooth.ts` | Connexion Bluetooth |
+| `src/packets.ts` | Commandes envoyées au panneau |
+| `src/panel.ts` | Actions sur le panneau |
 | `src/pixelRenderer.ts` | Règles du message et LED à allumer |
 | `src/preview.ts` | Aperçu animé |
 | `src/drawing.ts` | Règles du dessin |

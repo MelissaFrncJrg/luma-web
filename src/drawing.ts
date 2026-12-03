@@ -1,4 +1,3 @@
-import type { Color } from "./draft";
 import { COLUMNS, ROWS } from "./pixelRenderer";
 
 export const SQUARE_SIZE = 8;
@@ -6,7 +5,7 @@ const STEPS_PER_SQUARE = 32;
 
 export interface Drawing {
   pixels: boolean[];
-  color: Color;
+  color: string;
 }
 
 export interface Point {
