@@ -4,7 +4,7 @@ Version web de Luma, une application qui commande un panneau de LED par Bluetoot
 Elle doit reprendre le design du Figma et des applications existantes. S'ils diffèrent, le visuel de l'application iOS l'emporte.
 Interface en français, tutoiement, sans compte.
 
-État au 3 décembre 2026 : base, aperçu, écrans et Bluetooth développés. Connexion vérifiée sur le vrai panneau ; envois testés en simulation. Activités pas encore codées.
+État au 3 décembre 2026 : base, aperçu, écrans et Bluetooth développés. Connexion, affichage, couleurs et coupures vérifiés sur le vrai panneau. Activités pas encore codées.
 
 ## Le projet
 
