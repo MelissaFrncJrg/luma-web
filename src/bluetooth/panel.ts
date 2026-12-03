@@ -3,7 +3,7 @@ import { showDialog, showMessage } from "../components/dialog";
 import type { Draft } from "../state/draft";
 import { clockPacket, contentPackets } from "./packets";
 import type { Picture } from "../display/preview";
-import { setState, state } from "../state/state";
+import { setDraft, setState, state } from "../state/state";
 
 interface Content {
   draft: Draft;
@@ -67,8 +67,12 @@ export function closeConnection() {
 
 // Reste connecté si l'effacement échoue. Ne change pas le réglage « Panneau allumé ».
 export async function clearAndDisconnect() {
+  if (await sendBlank()) closeConnection();
+}
+
+function sendBlank() {
   const draft = { ...state.draft, isOn: false };
-  if (await sendContent({ draft, picture: null }, "Effacement Bluetooth impossible.")) closeConnection();
+  return sendContent({ draft, picture: null }, "Effacement Bluetooth impossible.");
 }
 
 export function setupPanel() {
@@ -76,25 +80,26 @@ export function setupPanel() {
 }
 
 export async function display(picture: Picture | null, draft = state.draft) {
-  setState({ draft: { ...state.draft, isOn: true } });
-  displayed = { draft: { ...draft, isOn: true }, picture };
-  if (!(await sendContent(displayed, "Envoi Bluetooth impossible."))) return;
+  const content = { draft: { ...draft, isOn: true }, picture };
+  if (!(await sendContent(content, "Envoi Bluetooth impossible."))) return;
+  displayed = content;
+  setDraft({ isOn: true });
   showDialog({
     title: "Commande transmise",
     text: "La commande Bluetooth a été transmise. Vérifie le résultat sur le panneau.",
     confirmLabel: "OK",
-    preview: displayed,
+    preview: content,
   });
 }
 
 // Garde le contenu affiché et change seulement ses réglages.
 export async function applySettings() {
   const { brightness, scrollMode, speed, isOn } = state.draft;
-  if (displayed) displayed = { ...displayed, draft: { ...displayed.draft, brightness, scrollMode, speed, isOn } };
-  const content = displayed ?? { draft: state.draft, picture: null };
-  if (await sendContent(content, "Envoi Bluetooth impossible.")) {
-    showMessage("Réglages appliqués", "La commande Bluetooth a été transmise.");
-  }
+  const updated = displayed && { ...displayed, draft: { ...displayed.draft, brightness, scrollMode, speed, isOn } };
+  const content = updated ?? { draft: state.draft, picture: null };
+  if (!(await sendContent(content, "Envoi Bluetooth impossible."))) return;
+  displayed = updated;
+  showMessage("Réglages appliqués", "La commande Bluetooth a été transmise.");
 }
 
 export function confirmClear() {
@@ -109,9 +114,9 @@ export function confirmClear() {
 }
 
 async function clear() {
-  setState({ draft: { ...state.draft, isOn: false } });
+  if (!(await sendBlank())) return;
   displayed = null;
-  await sendContent({ draft: state.draft, picture: null }, "Effacement Bluetooth impossible.");
+  setDraft({ isOn: false });
 }
 
 function sendContent({ draft, picture }: Content, errorText: string) {
