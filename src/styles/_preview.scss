@@ -1,0 +1,45 @@
+@use "variables" as *;
+
+.preview {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid $panel-line;
+  border-radius: 24px;
+  background: $panel;
+  color: $muted;
+  font-size: 0.6875rem;
+}
+
+.preview__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview__heading {
+  font-weight: 700;
+}
+
+.preview__screen {
+  padding: 8px;
+  border-radius: 12px;
+  background: $black;
+
+  canvas {
+    display: block;
+    width: 100%;
+  }
+}
+
+.preview__pause {
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  height: 44px;
+  margin: -8px 0; // zone tactile de 44 px sans agrandir la carte
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
