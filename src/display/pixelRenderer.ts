@@ -79,8 +79,8 @@ export function pictogramGrid(bits: string): Grid {
 }
 
 // Un dessin est une liste de 256 LED, ligne par ligne.
-export function drawingGrid(pixels: boolean[]): Grid {
-  return emptyGrid().map((_, y) => pixels.slice(y * COLUMNS, (y + 1) * COLUMNS));
+export function drawingGrid<Pixel>(pixels: Pixel[]): Pixel[][] {
+  return Array.from({ length: ROWS }, (_, y) => pixels.slice(y * COLUMNS, (y + 1) * COLUMNS));
 }
 
 // Barres verticales : un niveau de 0 à 8 par colonne.

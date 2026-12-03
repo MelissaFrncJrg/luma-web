@@ -11,7 +11,7 @@ export const MAX_SAVED_MESSAGE = 1024;
 export interface SavedData {
   draft: Draft;
   favorites: string[];
-  drawing: boolean[];
+  drawing: Drawing;
   drawingFavorites: Drawing[];
 }
 
@@ -46,9 +46,9 @@ export function readSavedData(saved: unknown): Restored {
   const data = defaultData();
   const fields = toFields(saved);
   const draft = readDraft(fields.draft);
-  const favorites = readList(fields.favorites, isFavorite);
-  const drawings = readList(withColorCodes(fields.drawingFavorites), isDrawingFavorite);
-  const drawing = isDrawing(fields.drawing) ? fields.drawing : null;
+  const favorites = readList(fields.favorites, readFavorite);
+  const drawings = readList(fields.drawingFavorites, readDrawingFavorite);
+  const drawing = readDrawing(fields.drawing, draft.value.color);
 
   return {
     data: {
@@ -69,25 +69,31 @@ function readDraft(saved: unknown): { value: Draft; complete: boolean } {
   return { value: { ...defaultDraft, ...kept }, complete: valid.length === names.length };
 }
 
-function readList<T>(saved: unknown, isItem: (item: unknown) => item is T) {
+function readList<T>(saved: unknown, readItem: (item: unknown) => T | null) {
   if (!Array.isArray(saved)) return null;
-  const values = saved.filter(isItem).slice(0, MAX_FAVORITES);
+  const values = saved.map(readItem).filter((item) => item !== null).slice(0, MAX_FAVORITES);
   return { values, complete: values.length === saved.length };
 }
 
-function isFavorite(value: unknown): value is string {
-  return typeof value === "string" && validationError(value) === null;
+function readFavorite(value: unknown): string | null {
+  return typeof value === "string" && validationError(value) === null ? value : null;
 }
 
-function isDrawing(value: unknown): value is boolean[] {
-  return (
-    Array.isArray(value) && value.length === COLUMNS * ROWS && value.every((pixel) => typeof pixel === "boolean")
-  );
+function readDrawing(value: unknown, legacyColor: unknown): Drawing | null {
+  if (!Array.isArray(value) || value.length !== COLUMNS * ROWS) return null;
+  if (value.every((pixel) => pixel === null || (isColor(pixel) && pixel !== "#000000"))) return value;
+  if (isColor(legacyColor) && value.every((pixel) => typeof pixel === "boolean")) {
+    // Le noir éteint les LED. Le citron conserve la forme des anciens dessins noirs.
+    const color = legacyColor === "#000000" ? COLORS.Citron : legacyColor;
+    return value.map((pixel) => pixel ? color : null);
+  }
+  return null;
 }
 
-function isDrawingFavorite(value: unknown): value is Drawing {
-  const { pixels, color } = toFields(value);
-  return isDrawing(pixels) && pixels.includes(true) && isColor(color);
+function readDrawingFavorite(value: unknown): Drawing | null {
+  const { pixels, color } = withColorCode(toFields(value));
+  const drawing = Array.isArray(value) ? readDrawing(value, null) : readDrawing(pixels, color);
+  return drawing?.some((pixel) => pixel !== null) ? drawing : null;
 }
 
 // Les anciennes sauvegardes gardaient le nom de la couleur.
@@ -95,10 +101,6 @@ function withColorCode(fields: Fields): Fields {
   const names: Fields = COLORS;
   const { color } = fields;
   return typeof color === "string" && Object.hasOwn(names, color) ? { ...fields, color: names[color] } : fields;
-}
-
-function withColorCodes(list: unknown): unknown {
-  return Array.isArray(list) ? list.map((item) => withColorCode(toFields(item))) : list;
 }
 
 function toFields(value: unknown): Fields {

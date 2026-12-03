@@ -16,7 +16,7 @@ On écrit un message (ou on choisit une icône, ou on dessine), on regarde l'ape
 | `../luma-ios` | Application iPhone en SwiftUI | JeremDevX/luma-ios |
 | `../luma_flutter` (avec un `_`) | Application Flutter pour Android et iOS, avec une version web | EnzoMarion/luma_flutter |
 
-Le panneau : 32 colonnes × 8 lignes, 256 LED RGB WS2812B, une seule couleur à la fois.
+Le panneau : 32 colonnes × 8 lignes, 256 LED RGB WS2812B. Les dessins et le mode 256 couleurs définissent une couleur par LED. Les messages, icônes et activités utilisent la couleur générale.
 
 Ce site remplace la version web Flutter (https://enzomarion.github.io/luma_flutter/) : pas deux applications distinctes dans un même dépôt.
 Son code Bluetooth (`../luma_flutter/web/luma_ble.js`) est un bon exemple à relire.
@@ -98,6 +98,7 @@ Le guide du design system parle encore de 38 × 9, de 64 × 8 et de deux panneau
 - Défilement : Auto (au-delà de 5 caractères), Fixe, Toujours, Apparition (mot par mot).
 - Vitesses : 100, 50 ou 20 ms par colonne. En Apparition : 4, 3 ou 2,4 s par écran.
 - Six icônes 8 × 8, dessin personnel, six couleurs et un choix RGB libre (0 à 255 par canal, web seulement), luminosité de 0 à 100 %.
+- Dessins RGB avec couleur par LED et gomme. La couleur de chaque pixel est conservée dans le brouillon et les favoris. Le mode 256 couleurs affiche une image fixe de 256 LED allumées avec des valeurs RGB distinctes.
 - Favoris : 20 messages et 20 dessins maximum.
 - Valeurs de départ : MERCI, Citron, Sourire, 40 %, Auto, Normale, allumé ; favoris MERCI, BONJOUR, À BIENTÔT.
 - Sauvegarde locale. Une coupure Bluetooth garde le brouillon.
@@ -107,6 +108,7 @@ Le guide du design system parle encore de 38 × 9, de 64 × 8 et de deux panneau
 
 - Service : `7a2f0008-cb86-4b6d-8f78-38d24b9e1940`
 - Caractéristique d'écriture : `7a2f0002-cb86-4b6d-8f78-38d24b9e1940`
+- Caractéristique d’écriture RGB : `7a2f0022-cb86-4b6d-8f78-38d24b9e1940`. Requise pour les dessins et le mode 256 couleurs.
 - Nom de l'appareil : `Luma ESP32-C3`
 - Ancien panneau rouge MAX7219 (service `7a2f0007-…`) : non géré.
 
@@ -116,6 +118,7 @@ Paquets de 20 octets maximum. Les nombres sur plusieurs octets commencent par l'
 |---|---|
 | `0A lum r g b` | Luminosité (0-100) et couleur |
 | `20` + 16 octets, puis `21` + 16 octets | Image fixe : lignes 0-3, puis 4-7 |
+| `22 position(2)` + 1 à 17 octets | Fragment RGB sur la caractéristique RGB. Position en octets, 768 octets au total, de gauche à droite et de haut en bas. Le panneau affiche l’image après le dernier fragment. |
 | `30 taille(2) intervalle` | Début d'un texte, 960 colonnes maximum |
 | `31 position(2)` + 1 à 17 colonnes | Suite du texte, dans l'ordre |
 | `32` | Fin du texte, lance l'affichage |

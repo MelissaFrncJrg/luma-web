@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { defaultDraft, type Draft } from "../src/state/draft";
-import { clockPacket, contentPackets, framePackets, settingsPacket } from "../src/bluetooth/packets";
+import { clockPacket, contentPackets, framePackets, rgbFramePackets, settingsPacket } from "../src/bluetooth/packets";
 import { emptyGrid, messageGrid } from "../src/display/pixelRenderer";
 
 const draft = (changes: Partial<Draft>): Draft => ({ ...defaultDraft, ...changes });
@@ -28,6 +28,31 @@ test("l'image fixe suit l'ordre des lignes du panneau", () => {
   expect([top.length, bottom.length]).toEqual([17, 17]);
   expect([top[0], top[1], top[16]]).toEqual([0x20, 0x80, 0x01]);
   expect([bottom[0], bottom[2], bottom[15]]).toEqual([0x21, 0x80, 0x01]);
+});
+
+test("l'image RGB garde l'ordre des LED et des canaux entre les paquets", () => {
+  const pixels = Array<string | null>(256).fill(null);
+  pixels[0] = "#123456";
+  pixels[5] = "#abcdef"; // les canaux sont répartis sur deux paquets
+  pixels[32] = "#ff0000";
+  pixels[255] = "#00ff80";
+
+  const packets = rgbFramePackets(pixels);
+  const bytes: number[] = [];
+  expect(packets).toHaveLength(46);
+  for (const [command, low, high, ...fragment] of packets) {
+    expect(command).toBe(0x22);
+    expect(low + 256 * high).toBe(bytes.length);
+    expect(fragment.length).toBeGreaterThan(0);
+    expect(fragment.length).toBeLessThanOrEqual(17);
+    bytes.push(...fragment);
+  }
+  const expected = Array<number>(768).fill(0);
+  expected.splice(0, 3, 0x12, 0x34, 0x56);
+  expected.splice(15, 3, 0xab, 0xcd, 0xef);
+  expected.splice(96, 3, 0xff, 0, 0);
+  expected.splice(765, 3, 0, 0xff, 0x80);
+  expect(bytes).toEqual(expected);
 });
 
 test("un message court part en image fixe", () => {

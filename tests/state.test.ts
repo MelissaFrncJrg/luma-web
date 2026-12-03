@@ -3,12 +3,12 @@ import { defaultDraft } from "../src/state/draft";
 import { emptyDrawing } from "../src/state/drawing";
 import { MAX_SAVED_MESSAGE, defaultData, readSavedData, type SavedData } from "../src/state/savedData";
 
-const pixels = [true, ...emptyDrawing().slice(1)];
+const pixels = ["#82c8ff", "#ff7669", ...emptyDrawing().slice(2)];
 const data = (): SavedData => ({
   draft: { ...defaultDraft, message: "SALUT", brightness: 70 },
   favorites: ["COUCOU"],
   drawing: pixels,
-  drawingFavorites: [{ pixels, color: "#82c8ff" }],
+  drawingFavorites: [pixels],
 });
 
 test("accepte des données correctes", () => {
@@ -43,7 +43,7 @@ test.each([
 });
 
 test("retire seulement les favoris abîmés", () => {
-  const emptyFavorite = { pixels: emptyDrawing(), color: "#d9ff85" };
+  const emptyFavorite = emptyDrawing();
   const restored = readSavedData({
     ...data(),
     favorites: ["🐈", null, "COUCOU"],
@@ -72,15 +72,21 @@ test.each([null, 12, "texte", [], {}])("des données illisibles donnent les vale
   expect(readSavedData(saved)).toEqual({ data: defaultData(), complete: false });
 });
 
-test("convertit les anciens noms de couleur", () => {
+test("convertit les anciens masques avec la couleur du brouillon ou du favori", () => {
+  const legacyPixels = [true, ...Array(255).fill(false)];
   const restored = readSavedData({
     ...data(),
     draft: { ...data().draft, color: "Azur" },
-    drawingFavorites: [{ pixels, color: "Corail" }],
+    drawing: legacyPixels,
+    drawingFavorites: [{ pixels: legacyPixels, color: "Corail" }, { pixels: legacyPixels, color: "#000000" }],
   });
   expect(restored.complete).toBe(true);
   expect(restored.data.draft.color).toBe("#82c8ff");
-  expect(restored.data.drawingFavorites[0].color).toBe("#ff7669");
+  expect(restored.data.drawing).toEqual(["#82c8ff", ...emptyDrawing().slice(1)]);
+  expect(restored.data.drawingFavorites).toEqual([
+    ["#ff7669", ...emptyDrawing().slice(1)],
+    ["#d9ff85", ...emptyDrawing().slice(1)],
+  ]);
 });
 
 test("accepte toutes les couleurs RGB", () => {
