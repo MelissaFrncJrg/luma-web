@@ -15,16 +15,18 @@ Ouvrir ensuite l'adresse affichée dans le terminal.
 
 Pour construire la version finale : `npm run build`.
 
+Pour lancer les tests : `npm test`.
+
 ## Avancement
 
 - [x] Base du projet : couleurs, police, boutons, page d'accueil
-- [ ] Aperçu des LED
+- [x] Aperçu des LED
 - [ ] Écrans Message, Icônes, Dessin et Panneau
 - [ ] Connexion Bluetooth
 - [ ] Activités
 - [ ] Publication
 
-Les boutons de la page d'accueil ne sont pas encore actifs.
+Seul le bouton pause de l’aperçu est actif pour l’instant.
 
 ## Technos
 
@@ -36,6 +38,10 @@ TypeScript, Vite et SCSS.
 |---|---|
 | `index.html` | Page d'accueil |
 | `src/main.ts` | Point de départ du code |
+| `src/draft.ts` | Contenu et réglages de départ |
+| `src/pixelFont.ts` | Dessin des caractères |
+| `src/pixelRenderer.ts` | Calcul des LED à allumer |
+| `src/preview.ts` | Aperçu animé |
 | `src/styles/` | Styles SCSS |
 | `src/assets/` | Police et icônes |
 | `CLAUDE.md` | Design, règles et protocole Bluetooth |

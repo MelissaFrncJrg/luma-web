@@ -1,2 +1,4 @@
-// Point d'entrée : les écrans seront ajoutés ici.
-export {};
+import { defaultDraft } from "./draft";
+import { createPreview } from "./preview";
+
+createPreview(document.querySelector<HTMLElement>("#preview")!, defaultDraft);
