@@ -67,7 +67,7 @@ function channelHtml(label: string, channel: number): string {
     <div class="rgb__channel" style="--track: ${TRACK_COLORS[channel]}">
       <span>${label}</span>
       <input class="slider" type="range" min="0" max="${MAX_CHANNEL}" aria-label="${label}" />
-      <input class="rgb__number" type="number" min="0" max="${MAX_CHANNEL}" aria-label="${label}, valeur de 0 à ${MAX_CHANNEL}" />
+      <input class="number-field" type="number" min="0" max="${MAX_CHANNEL}" aria-label="${label}, valeur de 0 à ${MAX_CHANNEL}" />
     </div>`;
 }
 

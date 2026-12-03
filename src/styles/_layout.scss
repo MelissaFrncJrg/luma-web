@@ -50,7 +50,7 @@ main {
   padding: 4px 24px 0;
 
   @media (min-width: $desktop) {
-    &:not(.page--single) {
+    &:not(.page--single, .page--activities) {
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: auto 1fr;

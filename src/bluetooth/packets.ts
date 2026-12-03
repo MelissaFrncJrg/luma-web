@@ -18,9 +18,19 @@ const FRAME = 0x20;
 const COLUMNS_START = 0x30;
 const COLUMNS_DATA = 0x31;
 const COLUMNS_END = 0x32;
+const MODE = 0x40;
 const CLOCK = 0x41;
+const CONTROL = 0x42;
+const SCHEDULE = 0x44;
 const REVEAL = 0x46;
 const PAGES = 0x47;
+const AUDIO = 0x50;
+const AUDIO_STATE = 0x51;
+const RPM = 0x60;
+const RPM_STATE = 0x61;
+
+export const AUDIO_STOP = [AUDIO_STATE, 0];
+export const RPM_STOP = [RPM_STATE, 0];
 
 const COLUMNS_PER_PACKET = 17;
 
@@ -46,7 +56,39 @@ export function settingsPacket(draft: Draft): number[] {
 // Heure locale en secondes, sur 4 octets.
 export function clockPacket(now: Date): number[] {
   const seconds = Math.floor(now.getTime() / 1000) - now.getTimezoneOffset() * 60;
-  return [CLOCK, ...[0, 8, 16, 24].map((shift) => (seconds >>> shift) & 0xff)];
+  return [CLOCK, ...fourBytes(seconds)];
+}
+
+export function modePackets(draft: Draft, mode: number, seconds: number): number[][] {
+  return [settingsPacket(draft), [MODE, mode, ...fourBytes(seconds)]];
+}
+
+// 0 pause, 1 reprise, 2 remise à zéro.
+export function controlPacket(action: number): number[] {
+  return [CONTROL, action];
+}
+
+export function schedulePacket(index: number, hour: number, minute: number, text: string): number[] {
+  return [SCHEDULE, index, hour, minute, ...new TextEncoder().encode(text)];
+}
+
+export function audioStartPackets(draft: Draft): number[][] {
+  return [settingsPacket(draft), [AUDIO_STATE, 1]];
+}
+
+// Deux niveaux de 0 à 8 par octet.
+export function spectrumPacket(levels: number[]): number[] {
+  const packet = [AUDIO];
+  for (let i = 0; i < levels.length; i += 2) packet.push((levels[i] << 4) | levels[i + 1]);
+  return packet;
+}
+
+export function rpmStartPackets(draft: Draft): number[][] {
+  return [settingsPacket(draft), [RPM_STATE, 1]];
+}
+
+export function rpmPacket(rpm: number, maximum: number): number[] {
+  return [RPM, ...twoBytes(rpm), ...twoBytes(maximum)];
 }
 
 // Image fixe en deux paquets : lignes 0 à 3, puis 4 à 7.
@@ -97,4 +139,8 @@ function toByte(bits: boolean[]): number {
 
 function twoBytes(value: number): number[] {
   return [value & 0xff, value >> 8];
+}
+
+function fourBytes(value: number): number[] {
+  return [0, 8, 16, 24].map((shift) => (value >>> shift) & 0xff);
 }

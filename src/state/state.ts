@@ -4,7 +4,7 @@ import { emptyDrawing, type Drawing } from "./drawing";
 import { PICTOGRAMS } from "./pictograms";
 import { COLUMNS, ROWS, validationError } from "../display/pixelRenderer";
 
-export type Screen = "connection" | "connecting" | "lost" | "message" | "icons" | "drawing" | "settings";
+export type Screen = "connection" | "connecting" | "lost" | "message" | "icons" | "drawing" | "settings" | "activities";
 
 export const MAX_FAVORITES = 20;
 const STORAGE_KEY = "luma";

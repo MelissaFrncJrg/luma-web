@@ -4,7 +4,7 @@ Version web de Luma, une application qui commande un panneau de LED par Bluetoot
 Elle doit reprendre le design du Figma et des applications existantes. S'ils diffèrent, le visuel de l'application iOS l'emporte.
 Interface en français, tutoiement, sans compte.
 
-État au 3 décembre 2026 : base, aperçu, écrans et Bluetooth développés. Connexion, affichage, couleurs et coupures vérifiés sur le vrai panneau. Activités pas encore codées.
+État au 3 décembre 2026 : base, aperçu, écrans et Bluetooth développés. Connexion, affichage, couleurs et coupures vérifiés sur le vrai panneau. Activités vérifiées sur le vrai panneau.
 
 ## Le projet
 
@@ -133,7 +133,7 @@ Envoyer les commandes une par une, sans les mélanger.
 ## Limites du web
 
 - Web Bluetooth demande HTTPS (ou localhost), un clic de l'utilisateur et un navigateur compatible : Chrome Android, Chrome ou Edge sur ordinateur. Safari iPhone ne convient pas.
-- Un navigateur ne peut pas ouvrir la connexion TCP du simulateur OBD (port 35000). Choix possibles : régime simulé dans la page, comme Flutter, ou petit relais local.
+- Un navigateur ne peut pas ouvrir la connexion TCP du simulateur OBD (port 35000). Le compte-tours utilise donc un curseur dans la page.
 - La reconnaissance vocale peut passer par un serveur du navigateur : ne pas promettre un traitement local.
 
 ## Technos validées
