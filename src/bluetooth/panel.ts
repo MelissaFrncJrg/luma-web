@@ -10,13 +10,18 @@ interface Content {
   picture: Picture | null;
 }
 
+const APPLE_HELP =
+  "Le Bluetooth web ne marche pas sur iPhone ni iPad, même avec Chrome. Utilise l’app Luma, un ordinateur ou un téléphone Android.";
+const BROWSER_HELP =
+  "Utilise Chrome ou Edge, en HTTPS ou sur localhost. Sous Linux, active d’abord chrome://flags/#enable-experimental-web-platform-features.";
+
 // Dernier contenu envoyé pendant cette visite.
 let displayed: Content | null = null;
 
 // À appeler directement depuis un clic : le navigateur l'exige.
 export async function searchPanel() {
   if (!bluetooth.isSupported()) {
-    showMessage("Bluetooth indisponible", "Utilise Chrome ou Edge, en HTTPS ou sur localhost. Sous Linux, active d’abord chrome://flags/#enable-experimental-web-platform-features.");
+    showMessage("Bluetooth indisponible", isApplePhoneOrTablet() ? APPLE_HELP : BROWSER_HELP);
     return;
   }
   try {
@@ -30,6 +35,12 @@ export async function searchPanel() {
     return;
   }
   await openConnection();
+}
+
+// Un iPad peut se présenter comme un Mac, mais un Mac n'a pas d'écran tactile.
+function isApplePhoneOrTablet(): boolean {
+  const { userAgent, maxTouchPoints } = navigator;
+  return /iPhone|iPad/.test(userAgent) || (userAgent.includes("Macintosh") && maxTouchPoints > 1);
 }
 
 export async function openConnection() {
