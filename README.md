@@ -2,6 +2,8 @@
 
 Site pour commander un panneau LED Luma (32 × 8) en Bluetooth, depuis le navigateur.
 
+Adresse prévue : https://melissafrncjrg.github.io/luma-web/ (mise à jour à chaque fusion dans `main`).
+
 ## Lancer le site
 
 Il faut [Node.js](https://nodejs.org) 22.12 ou plus récent.
