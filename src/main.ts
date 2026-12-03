@@ -1,6 +1,7 @@
 import { setupControls } from "./controls";
 import { showMessage } from "./dialog";
 import { setupNavigation } from "./navigation";
+import { setupPanel } from "./panel";
 import { setupConnection } from "./screens/connection";
 import { setupDrawing } from "./screens/drawing";
 import { setupIcons } from "./screens/icons";
@@ -12,6 +13,7 @@ const restored = restore();
 
 setupNavigation(); // en premier : affiche l'écran avant que son aperçu démarre
 setupControls();
+setupPanel();
 setupConnection();
 setupMessage();
 setupIcons();

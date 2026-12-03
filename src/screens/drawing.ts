@@ -1,7 +1,6 @@
 import { createSegments } from "../controls";
 import { showDialog } from "../dialog";
 import { byId } from "../dom";
-import { COLORS } from "../draft";
 import { SQUARE_SIZE, emptyDrawing, paint, pixelIndex, sameDrawing, type Drawing, type Stroke } from "../drawing";
 import { COLUMNS, drawingGrid } from "../pixelRenderer";
 import { createPreview } from "../preview";
@@ -46,7 +45,7 @@ export function setupDrawing() {
     byId("square-label").textContent = `Carré ${square + 1} sur ${SQUARES}`;
     byId("stroke-label").textContent = strokeLabel();
 
-    grid.style.setProperty("--color", COLORS[draft.color]);
+    grid.style.setProperty("--color", draft.color);
     cells.forEach((cell, index) => {
       const pixel = cellPixel(index);
       const row = Math.floor(pixel / COLUMNS) + 1;

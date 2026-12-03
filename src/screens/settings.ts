@@ -2,7 +2,8 @@ import { createSegments } from "../controls";
 import { showDialog } from "../dialog";
 import { byId } from "../dom";
 import { SPEEDS } from "../draft";
-import { onChange, setDraft, setState, state } from "../state";
+import { applySettings, closeConnection } from "../panel";
+import { onChange, setDraft, state } from "../state";
 
 export function setupSettings() {
   const brightness = byId<HTMLInputElement>("brightness");
@@ -13,6 +14,8 @@ export function setupSettings() {
 
   brightness.addEventListener("input", () => setDraft({ brightness: brightness.valueAsNumber }));
   power.addEventListener("change", () => setDraft({ isOn: power.checked }));
+  const applyButton = byId<HTMLButtonElement>("apply");
+  applyButton.addEventListener("click", applySettings);
   byId("disconnect").addEventListener("click", confirmDisconnect);
 
   onChange(() => {
@@ -24,6 +27,7 @@ export function setupSettings() {
     byId("speed-value").textContent = draft.speed;
     showSpeed(SPEEDS.indexOf(draft.speed));
     power.checked = draft.isOn;
+    applyButton.disabled = state.sending;
   });
 }
 
@@ -33,6 +37,6 @@ function confirmDisconnect() {
     text: "Ton contenu reste sur le panneau. Tes réglages sont gardés.",
     confirmLabel: "Déconnecter",
     cancelLabel: "Annuler",
-    onConfirm: () => setState({ screen: "connection" }),
+    onConfirm: closeConnection,
   });
 }

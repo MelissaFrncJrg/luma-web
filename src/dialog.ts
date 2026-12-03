@@ -1,6 +1,8 @@
 import checkIcon from "./assets/icons/check.svg";
 import trashIcon from "./assets/icons/trash.svg";
 import { byId } from "./dom";
+import type { Draft } from "./draft";
+import { createPreview, type Picture } from "./preview";
 
 interface DialogOptions {
   title: string;
@@ -8,8 +10,11 @@ interface DialogOptions {
   confirmLabel: string;
   cancelLabel?: string;
   destructive?: boolean;
+  preview?: { draft: Draft; picture: Picture | null };
   onConfirm?: () => void;
 }
+
+let preview: ReturnType<typeof createPreview> | null = null;
 
 export function showDialog(options: DialogOptions) {
   const dialog = byId<HTMLDialogElement>("dialog");
@@ -28,7 +33,13 @@ export function showDialog(options: DialogOptions) {
     options.onConfirm?.();
   };
   cancel.onclick = () => dialog.close();
+  byId("dialog-preview").hidden = !options.preview;
   if (!dialog.open) dialog.showModal();
+
+  if (options.preview) {
+    preview ??= createPreview(byId("dialog-preview"));
+    preview.update(options.preview.draft, options.preview.picture);
+  }
 }
 
 export function showMessage(title: string, text: string) {

@@ -1,7 +1,8 @@
 import { byId } from "./dom";
 import { onChange, setState, state, type Screen } from "./state";
 
-const SCREENS: Screen[] = ["connection", "message", "icons", "drawing", "settings"];
+const SCREENS_WITH_TABS: Screen[] = ["message", "icons", "drawing", "settings"];
+const SCREENS: Screen[] = ["connection", "connecting", "lost", ...SCREENS_WITH_TABS];
 
 export function setupNavigation() {
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
@@ -16,7 +17,7 @@ export function setupNavigation() {
     shownScreen = state.screen;
 
     SCREENS.forEach((screen) => (byId(screen).hidden = screen !== state.screen));
-    byId("tabs").hidden = state.screen === "connection";
+    byId("tabs").hidden = !SCREENS_WITH_TABS.includes(state.screen);
 
     // L'éditeur de dessin fait partie de l'onglet Icônes.
     const activeTab = state.screen === "drawing" ? "icons" : state.screen;
