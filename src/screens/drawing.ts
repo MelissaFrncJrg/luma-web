@@ -4,7 +4,8 @@ import { byId } from "../utils/dom";
 import { SQUARE_SIZE, emptyDrawing, paint, pixelIndex, sameDrawing, type Drawing, type Stroke } from "../state/drawing";
 import { COLUMNS, drawingGrid } from "../display/pixelRenderer";
 import { createPreview } from "../display/preview";
-import { MAX_FAVORITES, onChange, setState, state } from "../state/state";
+import { MAX_FAVORITES } from "../state/savedData";
+import { onChange, setState, state } from "../state/state";
 
 const SQUARES = COLUMNS / SQUARE_SIZE;
 

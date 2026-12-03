@@ -23,4 +23,4 @@ setupSettings();
 setupActivities();
 
 setState({}); // premier affichage
-if (!restored) showMessage("Luma", "Les données enregistrées n’ont pas pu être restaurées.");
+if (!restored) showMessage("Luma", "Certaines données enregistrées n’ont pas pu être restaurées.");

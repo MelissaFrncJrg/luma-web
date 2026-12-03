@@ -4,7 +4,8 @@ import { byId } from "../utils/dom";
 import { MAX_MESSAGE_LENGTH, PAGE_LENGTH, appearancePages, normalize, validationError } from "../display/pixelRenderer";
 import { confirmClear, display } from "../bluetooth/panel";
 import { createPreview } from "../display/preview";
-import { MAX_FAVORITES, onChange, setDraft, setState, state } from "../state/state";
+import { MAX_FAVORITES, MAX_SAVED_MESSAGE } from "../state/savedData";
+import { onChange, setDraft, setState, state } from "../state/state";
 
 export function setupMessage() {
   const preview = createPreview(document.querySelector<HTMLElement>("#message [data-preview]")!);
@@ -12,6 +13,7 @@ export function setupMessage() {
   const favoriteButton = byId<HTMLButtonElement>("message-favorite");
   const hint = byId("message-hint");
 
+  input.maxLength = MAX_SAVED_MESSAGE; // au-delà, le message ne serait pas restauré
   input.addEventListener("input", () => setDraft({ message: input.value }));
   const displayButton = byId<HTMLButtonElement>("display-message");
   const clearButton = byId<HTMLButtonElement>("clear-from-message");
